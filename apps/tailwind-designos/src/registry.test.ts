@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { buildDefaultProps, validateNodeProps } from "@designos/core";
 import { createTailwindRegistry } from "./registry";
-import { openPageComponents } from "./tailwind/components";
+import { tailwindComponents } from "./tailwind/components";
 import { blockMetadata } from "./tailwind/block-metadata";
 import { FeaturesBlock } from "./tailwind/blocks/features/FeaturesBlock";
 
@@ -11,7 +11,7 @@ describe("Tailwind DesignOS field schemas", () => {
   const registry = createTailwindRegistry();
 
   it("keeps renderer registrations and variant options in sync with the block catalog", () => {
-    const renderedTypes = Object.keys(openPageComponents).filter((type) => type !== "Page").sort();
+    const renderedTypes = Object.keys(tailwindComponents).filter((type) => type !== "Page").sort();
     expect(renderedTypes).toEqual(blockMetadata.map((meta) => meta.type).sort());
 
     for (const meta of blockMetadata) {
@@ -67,7 +67,7 @@ describe("Tailwind DesignOS field schemas", () => {
   it("renders every generated block with its manifest defaults", () => {
     for (const manifest of registry.getAll()) {
       if (manifest.type === "Page") continue;
-      const component = openPageComponents[manifest.type];
+      const component = tailwindComponents[manifest.type];
       expect(component, `${manifest.type} should have a generated React component`).toBeDefined();
       const html = renderToStaticMarkup(createElement(component, buildDefaultProps(manifest)));
       expect(html, `${manifest.type} should render its editor wrapper`).toContain('data-tailwind-block-wrapper="true"');
@@ -100,7 +100,7 @@ describe("Tailwind DesignOS field schemas", () => {
   });
 
   it("renders the Banner source generated from its TSX and manifest in the editor preview map", () => {
-    const banner = openPageComponents.banner;
+    const banner = tailwindComponents.banner;
     const html = renderToStaticMarkup(createElement(banner, {
       variant: "bar",
       text: "Source generated",
@@ -117,7 +117,7 @@ describe("Tailwind DesignOS field schemas", () => {
   });
 
   it("renders source-generated CTA and Divider variants in the editor preview map", () => {
-    const cta = openPageComponents.cta;
+    const cta = tailwindComponents.cta;
     const simpleCta = renderToStaticMarkup(createElement(cta, {
       variant: "simple",
       headline: "Simple call to action",
@@ -139,7 +139,7 @@ describe("Tailwind DesignOS field schemas", () => {
     expect(splitCta).toContain("bg-bg-2");
     expect(splitCta).toContain("Split call to action");
 
-    const divider = openPageComponents.divider;
+    const divider = tailwindComponents.divider;
     const line = renderToStaticMarkup(createElement(divider, { variant: "line", height: 80, width: "narrow" }));
     const space = renderToStaticMarkup(createElement(divider, { variant: "space", height: 80 }));
     const dots = renderToStaticMarkup(createElement(divider, { variant: "dots", height: 80 }));

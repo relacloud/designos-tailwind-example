@@ -2,19 +2,19 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { openPageComponents } from "./tailwind/components";
+import { tailwindComponents } from "./tailwind/components";
 
 afterEach(cleanup);
 
 describe("source-generated Tailwind interactions", () => {
   it("renders nested children inside the Container layout block", () => {
-    const Container = openPageComponents.container;
+    const Container = tailwindComponents.container;
     render(<Container maxWidth="wide" padding={32}><button type="button">Nested action</button></Container>);
     expect(screen.getByRole("button", { name: "Nested action" })).toBeInTheDocument();
   });
 
   it("shows contact success feedback after a valid submit", () => {
-    const Contact = openPageComponents.contact;
+    const Contact = tailwindComponents.contact;
     render(<Contact title="Contact us" />);
 
     fireEvent.submit(screen.getByRole("button", { name: "Send Message" }).closest("form")!);
@@ -23,7 +23,7 @@ describe("source-generated Tailwind interactions", () => {
   });
 
   it("keeps Contact fields required and label-associated", () => {
-    const Contact = openPageComponents.contact;
+    const Contact = tailwindComponents.contact;
     render(<Contact />);
     expect(screen.getByLabelText("Name")).toBeRequired();
     expect(screen.getByLabelText("Email")).toBeRequired();
@@ -31,7 +31,7 @@ describe("source-generated Tailwind interactions", () => {
   });
 
   it("shows newsletter success feedback and preserves social proof", () => {
-    const Newsletter = openPageComponents.newsletter;
+    const Newsletter = tailwindComponents.newsletter;
     render(<Newsletter buttonText="Join" socialProof="Trusted by 10,000 readers" />);
 
     expect(screen.getByText("Trusted by 10,000 readers")).toBeInTheDocument();
@@ -41,7 +41,7 @@ describe("source-generated Tailwind interactions", () => {
   });
 
   it("keeps FAQ as a single-open accordion", () => {
-    const Faq = openPageComponents.faq;
+    const Faq = tailwindComponents.faq;
     render(<Faq items={[{ question: "First", answer: "Answer one" }, { question: "Second", answer: "Answer two" }]} />);
 
     const buttons = screen.getAllByRole("button");
@@ -55,7 +55,7 @@ describe("source-generated Tailwind interactions", () => {
   });
 
   it("supports testimonial carousel navigation and selection", () => {
-    const Testimonials = openPageComponents.testimonials;
+    const Testimonials = tailwindComponents.testimonials;
     render(<Testimonials variant="carousel" items={[{ name: "A", role: "One", quote: "Quote A", rating: 5 }, { name: "B", role: "Two", quote: "Quote B", rating: 4 }]} />);
 
     expect(screen.getByText('"Quote A"')).toBeInTheDocument();
@@ -66,7 +66,7 @@ describe("source-generated Tailwind interactions", () => {
   });
 
   it("renders all declared Hero variants with the manifest contract", () => {
-    const Hero = openPageComponents.hero;
+    const Hero = tailwindComponents.hero;
     const { rerender } = render(<Hero variant="centered" badge="New" headline="Launch" subheadline="Build faster" primaryCta="Start" secondaryCta="Learn" />);
     expect(screen.getByRole("heading", { level: 1, name: "Launch" })).toBeInTheDocument();
     expect(screen.getByText("New")).toBeInTheDocument();
@@ -77,7 +77,7 @@ describe("source-generated Tailwind interactions", () => {
   });
 
   it("renders Image variants with authored media and placeholders", () => {
-    const Image = openPageComponents.image;
+    const Image = tailwindComponents.image;
     const { rerender } = render(<Image variant="hero-image" src="/hero.png" alt="Hero image" title="Visual" subtitle="Story" />);
     expect(screen.getByRole("img", { name: "Hero image" })).toHaveAttribute("src", "/hero.png");
     rerender(<Image variant="side-by-side" imageSide="right" src="/side.png" alt="Side image" title="Side" />);
@@ -88,7 +88,7 @@ describe("source-generated Tailwind interactions", () => {
   });
 
   it("renders Pricing fields and a semantic comparison table", () => {
-    const Pricing = openPageComponents.pricing;
+    const Pricing = tailwindComponents.pricing;
     const tiers = [{ name: "Starter", price: "$0", period: "/mo", description: "Basic", features: ["One site"], cta: "Choose", featured: false }, { name: "Pro", price: "$19", period: "/mo", description: "Advanced", features: ["One site", "Domains"], cta: "Upgrade", featured: true }];
     const { rerender } = render(<Pricing variant="simple" title="Plans" tiers={tiers} />);
     expect(screen.getByText("$19")).toBeInTheDocument();
