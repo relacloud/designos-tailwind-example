@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const read = (name) => readFile(new URL(`../../shared-designos/dist/designos/react/src/components/${name}.tsx`, import.meta.url), 'utf8');
+const read = (name) => readFile(new URL(`../../shared-tailwind/dist/designos/react/src/components/${name}.tsx`, import.meta.url), 'utf8');
 
 test('shared generated components retain props and declared variants', async () => {
   const hero = await read('Hero');

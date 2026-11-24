@@ -7,7 +7,7 @@ export interface TailwindRuntimeTheme {
   radius: number; radiusLg: number;
 }
 
-export function openPageThemeVariables(theme: TailwindRuntimeTheme): Record<string, string> {
+export function tailwindThemeVariables(theme: TailwindRuntimeTheme): Record<string, string> {
   const accent = theme.accent.replace(/^#/, "");
   const normalized = accent.length === 3 ? accent.split("").map((char) => `${char}${char}`).join("") : accent;
   const rgb = /^[\da-f]{6}$/i.test(normalized)

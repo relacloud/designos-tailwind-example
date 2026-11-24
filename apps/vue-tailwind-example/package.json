@@ -7,7 +7,7 @@
     "dev": "pnpm run compile:tailwind && vite --host 0.0.0.0",
     "build": "pnpm run compile:tailwind && vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build",
     "typecheck": "pnpm run compile:tailwind && vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
-    "compile:designos": "node ../../packages/compiler-cli/dist/cli.js compile --target vue --project-root ../shared-designos --config designos.project.json",
+    "compile:designos": "node ../../packages/compiler-cli/dist/cli.js compile --target vue --project-root ../shared-tailwind --config designos.project.json",
     "compile:tailwind": "node ../tailwind-designos/build-runtime-target.mjs vue",
     "preview": "vite preview --host 0.0.0.0"
   },
