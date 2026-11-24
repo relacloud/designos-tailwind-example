@@ -77,7 +77,7 @@ const footerColumns = [
   { title: "Company", links: ["About", "Blog"] },
 ];
 
-export const openPageFieldSchemas: Record<string, FieldDefinition[]> = {
+export const tailwindFieldSchemas: Record<string, FieldDefinition[]> = {
   navbar: [textArray("links", "Navigation links", ["Features", "Pricing", "About"])],
   features: [objectArray("items", "Feature items", [
     text("icon", "Icon name", "Zap"),

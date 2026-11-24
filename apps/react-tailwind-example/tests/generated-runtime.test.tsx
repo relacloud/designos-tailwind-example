@@ -3,7 +3,7 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
-import sharedComponents from "../../shared-designos/dist/designos/react/components";
+import sharedComponents from "../../shared-tailwind/dist/designos/react/components";
 
 const { hero: Hero, features: Features, cta: CallToAction, navbar: Navbar, footer: Footer } = sharedComponents;
 
