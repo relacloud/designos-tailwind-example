@@ -9,11 +9,11 @@ import { defaultTheme, resolveTheme } from "./tailwind/theme-presets";
 import { TailwindThemeDesignPanel } from "./tailwind/ThemeDesignPanel";
 import { PageSwitcher } from "./tailwind/PageSwitcher";
 import { getTailwindPreviewStyles } from "./tailwind/theme-preview";
-import { createLocalDemoPublisher, readLocalDemoRevision } from "../../shared-designos/local-demo-publisher";
-import { createMemoryPageHistory } from "../../shared-designos/local-demo-history";
+import { createLocalDemoPublisher, readLocalDemoRevision } from "../../shared-tailwind/local-demo-publisher";
+import { createMemoryPageHistory } from "../../shared-tailwind/local-demo-history";
 import multiPageSiteJson from "./tailwind/multipage-site.json";
 import registry from "./registry";
-import { openPageComponents } from "./tailwind/components";
+import { tailwindComponents } from "./tailwind/components";
 import { createTailwindAgent } from "./page-agent";
 import { TailwindDashboard } from "./tailwind/Dashboard";
 import {
@@ -34,8 +34,8 @@ import {
 } from "./tailwind/project-store";
 import type { TailwindProject, ProjectPageTemplate, ProjectStorageLike } from "./tailwind/project-store";
 
-const openPageSite = multiPageSiteJson as { name: string; theme: ThemeConfig; pages: ProjectPageTemplate[] };
-const openPageStarter = openPageSite.pages[0]!.document as PageDocument;
+const tailwindSite = multiPageSiteJson as { name: string; theme: ThemeConfig; pages: ProjectPageTemplate[] };
+const tailwindStarter = tailwindSite.pages[0]!.document as PageDocument;
 const publisherNamespace = "tailwind-designos";
 const pageAgent = createTailwindAgent();
 
@@ -85,7 +85,7 @@ function removeLocalPageDraft(storage: ProjectStorageLike | null, projectId: str
 }
 
 function readInitialProjects() {
-  return loadProjectCollection(getStorage(), openPageStarter, openPageSite.theme, openPageSite.pages);
+  return loadProjectCollection(getStorage(), tailwindStarter, tailwindSite.theme, tailwindSite.pages);
 }
 
 export default function App() {
@@ -170,7 +170,7 @@ export default function App() {
   }, [commitProjects, openProject]);
 
   const createTemplate = useCallback(() => {
-    const project = createMultiPageTemplateProject(openPageSite.pages, openPageSite.theme, openPageSite.name);
+    const project = createMultiPageTemplateProject(tailwindSite.pages, tailwindSite.theme, tailwindSite.name);
     commitProjects((current) => [...current, project]);
     openProject(project);
   }, [commitProjects, openProject]);
@@ -294,7 +294,7 @@ export default function App() {
       <Editor
         key={`${activeProject.id}:${activePage.id}`}
         registry={registry}
-        components={openPageComponents}
+        components={tailwindComponents}
         publisher={pagePublisher}
         pageId={activePage.id}
         expectedRevision={pageRevision}
