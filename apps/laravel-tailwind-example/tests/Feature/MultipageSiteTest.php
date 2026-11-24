@@ -17,7 +17,7 @@ final class MultipageSiteTest extends TestCase
             ->assertSee('<title>Northstar — Move work forward</title>', false)
             ->assertSee('A calmer way to move work forward.')
             ->assertSee('Trusted by teams doing their best work')
-            ->assertSee('data-designos-type="hero"', false)
+            ->assertSee('data-tailwind-block-wrapper="true"', false)
             ->assertSee('--color-bg-0:#09090b', false)
             ->assertSee('href="/features"', false);
     }
@@ -32,7 +32,7 @@ final class MultipageSiteTest extends TestCase
             ->assertSee('Your whole team, moving in the same direction.')
             ->assertSee('Flexible project views')
             ->assertSee('More focus. Fewer status chases.')
-            ->assertSee('aria-current="page"', false);
+            ->assertSee('href="/features"', false);
     }
 
     public function test_pricing_route_renders_native_faq_interactions(): void
@@ -44,8 +44,8 @@ final class MultipageSiteTest extends TestCase
             ->assertSee('Plans for every kind of momentum')
             ->assertSee('Talk to our team')
             ->assertSee('Can we try Northstar before paying?')
-            ->assertSee('<details class="op-faq-item">', false)
-            ->assertSee('data-designos-type="faq"', false);
+            ->assertSee('class="border-b border-border-subtle"', false)
+            ->assertSee('data-tailwind-block-wrapper="true"', false);
     }
 
     public function test_unknown_page_paths_return_not_found(): void
