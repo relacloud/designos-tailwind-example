@@ -1,0 +1,7 @@
+.tailwind-banner-link {
+  text-decoration: none;
+}
+
+.tailwind-banner-link:focus-visible {
+  outline-offset: 3px;
+}
