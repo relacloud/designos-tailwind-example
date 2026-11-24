@@ -31,11 +31,11 @@ php artisan serve
 
 Open `http://127.0.0.1:8000/`, `/features`, or `/pricing`. The app uses the bundled JSON file and does not require a database. Run its test suite with `php artisan test` from this directory.
 
-The build invokes `@designos/compiler-blade` first. That generator packages the app’s native Blade sources into Laravel’s `designos::blocks.*` view namespace and writes `components.json` plus `registry.json` beside the generated views. `SiteController` loads the JSON page document and both generated registry artifacts, then passes them to `BladePageRenderer`. The mappings come from the trusted generated registry—not from page JSON.
+The build invokes `@designos/compiler-cli --target blade` first. It compiles the shared `.lite.tsx` DesignOS sources from `apps/tailwind-designos` into generated `.blade.php` views and writes `components.json` plus `registry.json` into Laravel’s `resources/views/vendor/designos` directory. `SiteController` loads the JSON page document and both generated registry artifacts through `designos/renderer-blade`, then passes them to `BladePageRenderer`. The mappings come from the trusted generated registry—not from page JSON.
 
 ## Architecture and boundaries
 
-`packages/compiler-blade` generates Laravel-native `.blade.php` components and a registry; it does not translate `.lite.tsx` through Mitosis. `packages/renderer-blade` traverses a decoded DesignOS `PageDocument` using that registry. Each view receives the node, props, rendered default children, rendered named slots, parent ID, and slot name. It resolves legacy `children` into a single declared slot using the same rule as `packages/renderer-core` when the manifest says the component cannot have children.
+`@designos/compiler-blade` generates Laravel-native `.blade.php` components from the shared `.lite.tsx` source subset and reports parity warnings for client-only behavior. `designos/renderer-blade` traverses a decoded DesignOS `PageDocument` using that generated registry. Each view receives the node, props, rendered default children, rendered named slots, parent ID, and slot name. It resolves legacy `children` into a single declared slot using the same rule as the shared renderer contract when the manifest says the component cannot have children.
 
 The Laravel app owns site routing, its bundled site JSON, theme-to-CSS-variable conversion, and its Blade block templates. Theme values are validated before they become CSS. Blade templates print JSON text with normal escaped `{{ }}` output; only HTML returned by mapped, host-owned child templates is emitted as raw markup. The sample FAQ uses native `<details>` elements, and testimonials render as static cards because Blade does not inherit React state.
 

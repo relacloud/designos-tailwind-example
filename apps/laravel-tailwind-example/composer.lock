@@ -6275,35 +6275,6 @@
     ],
     "packages-dev": [
         {
-            "name": "designos/compiler-blade",
-            "version": "0.1.0",
-            "dist": {
-                "type": "path",
-                "url": "../../packages/compiler-blade",
-                "reference": "f5ed308fc92058862669d74047f61b2fb9078da1"
-            },
-            "require": {
-                "php": "^8.3"
-            },
-            "bin": [
-                "bin/designos-blade"
-            ],
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "DesignOS\\CompilerBlade\\": "src/"
-                }
-            },
-            "license": [
-                "MIT"
-            ],
-            "description": "Generates Laravel Blade view components and registries from a DesignOS Blade project.",
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
-        },
-        {
             "name": "fakerphp/faker",
             "version": "v1.24.1",
             "source": {
