@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Support\SiteRepository;
-use App\Support\GeneratedComponentRegistry;
 use App\Support\ThemeCssVariables;
 use DesignOS\RendererBlade\BladePageRenderer;
+use DesignOS\RendererBlade\GeneratedComponentRegistry;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\HtmlString;
 
