@@ -31,7 +31,7 @@ php artisan serve
 
 Open `http://127.0.0.1:8000/`, `/features`, or `/pricing`. The app uses the bundled JSON file and does not require a database. Run its test suite with `php artisan test` from this directory.
 
-The build invokes `@designos/compiler-cli --target blade` first. It compiles the shared `.lite.tsx` DesignOS sources from `apps/tailwind-designos` into generated `.blade.php` views and writes `components.json` plus `registry.json` into Laravel’s `resources/views/vendor/designos` directory. `SiteController` loads the JSON page document and both generated registry artifacts through `designos/renderer-blade`, then passes them to `BladePageRenderer`. The mappings come from the trusted generated registry—not from page JSON.
+The Laravel app consumes generated Blade artifacts; its build does not invoke the DesignOS compiler or depend on the authoring app. From `apps/tailwind-designos`, run `pnpm run compile:blade`, then copy the complete `dist/designos/blade/` directory into this app's `resources/views/vendor/designos/` directory. The copied directory contains the generated `.blade.php` views, `components.json`, and `registry.json`. `SiteController` loads the JSON page document and both generated registry artifacts through `designos/renderer-blade`, then passes them to `BladePageRenderer`. The mappings come from the trusted generated registry—not from page JSON.
 
 ## Architecture and boundaries
 
