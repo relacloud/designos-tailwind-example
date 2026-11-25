@@ -34,11 +34,23 @@ Use the page control beside the editor's Dashboard button to create pages, switc
 
 Project records live in this browser's `localStorage` under `tailwind-designos:projects:v1`. A fresh install is seeded with the three-page Northstar site (Home, Features, Pricing); **Use the Tailwind starter** makes a separate editable copy. Existing local projects are preserved. Editor autosaves use a separate key for each project and page; the active page ID is kept in the project record and route. Invalid project data is not overwritten; the app falls back to a starter project and reports that persistence is unavailable. Projects are browser-local only: there is no account sync, server database, hosting, or deployment integration in this demo.
 
-## React and Vue runtime examples
+## Compile artifacts for the runtime examples
 
-The React and Vue apps are client runtimes, not authoring tools. Each app's `dev`, `build`, or `typecheck` command runs `build-runtime-target.mjs`, which invokes the DesignOS compiler against this app's `designos.project.json` for that framework. It copies the generated component map and the shared `multipage-site.json` bundle into that example app's `src/generated/tailwind/` directory. Tailwind runtime styles and the bundled site theme are applied by both clients.
+This app owns the DesignOS source components and compiler CLI. The React, Vue, and Laravel examples are separate consumer applications; they do not run this compiler or import this app's source tree during their own builds.
 
-Run either example from the repository root:
+Compile the targets from this app:
+
+```bash
+pnpm --filter tailwind-designos compile:react
+pnpm --filter tailwind-designos compile:vue
+pnpm --filter tailwind-designos compile:blade
+```
+
+The generated artifacts are written to `dist/designos/<target>`. Copy the target output into the corresponding example application's documented generated-artifact directory. The copied files are the consumer application's input and must be refreshed whenever the shared `.lite.tsx` sources change.
+
+The compiler output is portable: it contains generated components plus the component manifests or registry required by the matching published renderer. Do not edit generated files in the consumer applications.
+
+After copying the relevant target artifacts, run either client example independently from the repository root:
 
 ```bash
 pnpm --filter react-tailwind-example dev
