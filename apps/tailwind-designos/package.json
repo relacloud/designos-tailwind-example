@@ -9,7 +9,11 @@
     "lint": "oxlint",
     "test": "pnpm run compile:designos && vitest run",
     "preview": "vite preview",
-    "compile:designos": "pnpm exec designos compile --target react --config designos.project.json"
+    "compile:designos": "pnpm run compile:react",
+    "compile:react": "pnpm exec designos compile --target react --config designos.project.json",
+    "compile:vue": "pnpm exec designos compile --target vue --config designos.project.json",
+    "compile:blade": "pnpm exec designos compile --target blade --config designos.project.json",
+    "compile:all": "pnpm run compile:react && pnpm run compile:vue && pnpm run compile:blade"
   },
   "dependencies": {
     "@designos/core": "^0.1.0",
@@ -23,7 +27,7 @@
     "tailwindcss": "^4.1.17"
   },
   "devDependencies": {
-    "@designos/compiler-cli": "^0.1.0",
+    "@designos/compiler-cli": "^0.1.1",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.0",
