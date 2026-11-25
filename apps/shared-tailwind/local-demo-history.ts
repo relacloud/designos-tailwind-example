@@ -1,4 +1,16 @@
-import type { PageHistoryEntry, PageHistoryPersistence } from "../../packages/editor/src/types/page-history";
+interface PageHistoryEntry {
+  id: string;
+  page: any;
+  label: string;
+  source?: "manual" | "agent" | "restore";
+  timestamp: number;
+}
+
+interface PageHistoryPersistence {
+  load(input: { pageId: string }): Promise<PageHistoryEntry[]>;
+  save(input: { pageId: string; entries: PageHistoryEntry[] }): Promise<void>;
+  clear?(input: { pageId: string }): Promise<void>;
+}
 
 const histories = new Map<string, PageHistoryEntry[]>();
 
