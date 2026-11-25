@@ -41,8 +41,8 @@ The React and Vue apps are client runtimes, not authoring tools. Each app's `dev
 Run either example from the repository root:
 
 ```bash
-pnpm --filter react-example-app dev
-pnpm --filter vue-example-app dev
+pnpm --filter react-tailwind-example dev
+pnpm --filter vue-tailwind-example dev
 ```
 
 The Home, Features, and Pricing links switch the rendered `PageDocument` by path. The page JSON and shared theme are compiled into each client bundle; the examples deliberately do not read Tailwind's browser `localStorage`. Changes made interactively in the authoring dashboard therefore do not automatically publish to these static examples. A consuming application can replace the bundled JSON with data from its own API or deployment contract.
