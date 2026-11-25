@@ -7,17 +7,17 @@
     "dev": "pnpm run compile:tailwind && vite --host 0.0.0.0",
     "build": "pnpm run compile:tailwind && vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build",
     "typecheck": "pnpm run compile:tailwind && vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
-    "compile:designos": "node ../../packages/compiler-cli/dist/cli.js compile --target vue --project-root ../shared-tailwind --config designos.project.json",
+    "compile:designos": "pnpm exec designos compile --target vue --project-root ../tailwind-designos --config designos.project.json",
     "compile:tailwind": "node ../tailwind-designos/build-runtime-target.mjs vue",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
-    "@designos/core": "workspace:*",
-    "@designos/renderer-vue": "workspace:*",
+    "@designos/core": "^0.1.0",
+    "@designos/renderer-vue": "^0.1.0",
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@designos/compiler-cli": "workspace:*",
+    "@designos/compiler-cli": "^0.1.0",
     "@tailwindcss/vite": "^4.1.17",
     "@types/node": "^24.19.2",
     "@vitejs/plugin-vue": "^6.0.0",
