@@ -4,12 +4,10 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "pnpm run compile:blade && vite build",
-        "compile:blade": "node scripts/compile-blade.mjs",
+        "build": "vite build",
         "dev": "vite"
     },
     "devDependencies": {
-        "@designos/compiler-cli": "^0.1.0",
         "@tailwindcss/vite": "^4.0.0",
         "concurrently": "^10.0.3",
         "laravel-vite-plugin": "^3.1",
