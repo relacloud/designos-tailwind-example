@@ -10,21 +10,21 @@ From the monorepo root, install the JavaScript workspace dependencies and the La
 
 ```sh
 pnpm install
-cp apps/laravel-example-app/.env.example apps/laravel-example-app/.env
-composer install --working-dir=apps/laravel-example-app
+cp apps/laravel-tailwind-example/.env.example apps/laravel-tailwind-example/.env
+composer install --working-dir=apps/laravel-tailwind-example
 ```
 
 The site bundle is checked in at `resources/data/northstar-site.json`. To refresh it from the canonical Tailwind source after editing that site, run:
 
 ```sh
-node apps/laravel-example-app/scripts/sync-site.mjs
+node apps/laravel-tailwind-example/scripts/sync-site.mjs
 ```
 
 Build the stylesheet, then start Laravel:
 
 ```sh
-pnpm --filter laravel-example-app build
-cd apps/laravel-example-app
+pnpm --filter laravel-tailwind-example build
+cd apps/laravel-tailwind-example
 php artisan key:generate
 php artisan serve
 ```
