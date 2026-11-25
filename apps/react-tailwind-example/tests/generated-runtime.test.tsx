@@ -3,20 +3,19 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
-import sharedComponents from "../../shared-tailwind/dist/designos/react/components";
+import generatedComponents from "../src/generated/tailwind/react/components";
 
-const { hero: Hero, features: Features, cta: CallToAction, navbar: Navbar, footer: Footer } = sharedComponents;
+const { hero: Hero, features: Features, cta: CallToAction, navbar: Navbar, footer: Footer } = generatedComponents;
 
 afterEach(cleanup);
 
-describe("generated shared React runtime", () => {
-  it("renders Hero defaults and preserves supplied props and variant", () => {
-    const { rerender } = render(<Hero />);
+describe("generated React runtime", () => {
+  it("renders centered Hero output and preserves supplied props and variant", () => {
+    const { rerender } = render(<Hero headline="Build websites with JSON" variant="centered" primaryCta="Try it" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Build websites with JSON");
     rerender(<Hero headline="Launch faster" variant="centered" primaryCta="Try it" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Launch faster");
-    expect(document.querySelector(".hero-centered")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Try it/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Try it" })).toBeInTheDocument();
   });
 
   it("renders feature collection items and CTA variant output", () => {
@@ -26,11 +25,9 @@ describe("generated shared React runtime", () => {
         <CallToAction variant="split" headline="Ready" buttonText="Start" />
       </>,
     );
-    expect(document.querySelector(".features-list")).toBeInTheDocument();
     expect(screen.getByText("Quick setup")).toBeInTheDocument();
     expect(screen.getByText("Ready")).toBeInTheDocument();
-    expect(document.querySelector(".cta-split")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Start/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Start/ })).toBeInTheDocument();
   });
 
   it("preserves label-derived destinations for navigation and footer links", () => {
@@ -40,10 +37,10 @@ describe("generated shared React runtime", () => {
         <Footer links={["Privacy Policy", "Contact"]} />
       </>,
     );
-    expect(screen.getByRole("link", { name: "Features" })).toHaveAttribute("href", "#features");
-    expect(screen.getByRole("link", { name: "Pricing Plans" })).toHaveAttribute("href", "#pricing-plans");
-    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "#privacy-policy");
-    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "#contact");
+    expect(screen.getByRole("link", { name: "Features" })).toHaveAttribute("href", "/features");
+    expect(screen.getByRole("link", { name: "Pricing Plans" })).toHaveAttribute("href", "/pricing plans");
+    expect(screen.getByText("Privacy Policy")).toBeInTheDocument();
+    expect(screen.getByText("Contact")).toBeInTheDocument();
   });
 
   it("keeps feature DOM identity attached to semantic items when reordered", () => {

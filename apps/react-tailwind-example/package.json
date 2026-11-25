@@ -4,12 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "pnpm run compile:tailwind && vite --host 0.0.0.0",
-    "build": "pnpm run compile:tailwind && tsc --noEmit && vite build",
-    "typecheck": "pnpm run compile:tailwind && tsc --noEmit",
-    "compile:designos": "pnpm exec designos compile --target react --project-root ../tailwind-designos --config designos.project.json",
-    "compile:tailwind": "node ../tailwind-designos/build-runtime-target.mjs react",
-    "test:runtime": "pnpm run compile:designos && vitest run tests/generated-runtime.test.tsx",
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test:runtime": "vitest run tests/generated-runtime.test.tsx",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
@@ -19,7 +17,6 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@designos/compiler-cli": "^0.1.0",
     "@tailwindcss/vite": "^4.1.17",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.3",
