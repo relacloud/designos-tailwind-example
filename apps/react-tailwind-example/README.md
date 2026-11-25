@@ -5,8 +5,8 @@ This Vite app renders the same framework-neutral five-block Tailwind starter `Pa
 From the monorepo root:
 
 ```bash
-pnpm --filter react-example-app dev
-pnpm --filter react-example-app build
+pnpm --filter react-tailwind-example dev
+pnpm --filter react-tailwind-example build
 ```
 
 The page fixture intentionally remains authored as DesignOS JSON; only the component implementations are React-specific.
