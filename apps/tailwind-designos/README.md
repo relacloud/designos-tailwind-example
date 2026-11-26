@@ -19,9 +19,9 @@ Then open the Vite URL shown in the terminal.
 - Edit block fields through the DesignOS inspector.
 - Use DesignOS's JSON drawer, undo/redo, keyboard shortcuts, and autosave.
 - Update `src/tailwind/multipage-site.json` to change the Northstar starter site's pages, routes, or shared theme.
-- Update `src/registry.ts` to expose additional editable fields or variants.
-- The visual block implementations remain in `src/tailwind/blocks`, copied from Tailwind and isolated from its original Zustand editor stores.
-- Each block's `.lite.tsx` file is its framework-neutral source. The compiler generates target-specific components for the editor and client examples.
+- Add app-specific starter-site and dashboard behavior in this application; canonical components and manifests are owned by `@designos/tailwind-kit`.
+- The app imports the kit's public `@designos/tailwind-kit/editor` entrypoint for its component registry and React editor previews. It does not import private kit source paths.
+- Each kit `.lite.tsx` file is the framework-neutral canonical source. React editor previews are explicitly editor adapters; React, Vue, and Blade consumer artifacts are compiler outputs.
 - Use the **Container** block from the Layout category to nest other DesignOS components. It exposes a default `Container content` slot and supports narrow, wide, and full-width layouts.
 
 The original Tailwind editor-specific stores, routes, publishing layer, and selection wrappers are intentionally not copied; DesignOS owns the editor, while this app owns the dashboard and its project model.
@@ -36,17 +36,17 @@ Project records live in this browser's `localStorage` under `tailwind-designos:p
 
 ## Compile artifacts for the runtime examples
 
-This app owns the DesignOS source components and compiler CLI. The React, Vue, and Laravel examples are separate consumer applications; they do not run this compiler or import this app's source tree during their own builds.
+The separate `packages/tailwind-kit` workspace package owns the framework-neutral DesignOS component sources and compiler project. This authoring app consumes the kit's editor entrypoint and does not compile the kit during its own development, test, or production build. The React, Vue, and Laravel examples are independent consumer applications; they do not import this app's source tree or run the compiler during their own builds.
 
-Compile the targets from this app:
+Compile target artifacts from the kit package:
 
 ```bash
-pnpm --filter tailwind-designos compile:react
-pnpm --filter tailwind-designos compile:vue
-pnpm --filter tailwind-designos compile:blade
+pnpm --filter @designos/tailwind-kit compile:react
+pnpm --filter @designos/tailwind-kit compile:vue
+pnpm --filter @designos/tailwind-kit compile:blade
 ```
 
-The generated artifacts are written to `dist/designos/<target>`. Copy the target output into the corresponding example application's documented generated-artifact directory. The copied files are the consumer application's input and must be refreshed whenever the shared `.lite.tsx` sources change.
+The generated artifacts are written to `packages/tailwind-kit/dist/designos/<target>`. Copy the selected target output manually into the corresponding example application's documented generated-artifact directory. The copied files are the consumer application's input and must be refreshed whenever the shared `.lite.tsx` sources change.
 
 The compiler output is portable: it contains generated components, the static `styles/designos.css` artifact, and the component manifests or registry required by the matching published renderer. Do not edit generated files in the consumer applications. The stylesheet is copied with the target output; consumers do not run Tailwind source scanning or the DesignOS compiler.
 
