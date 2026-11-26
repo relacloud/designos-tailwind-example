@@ -26,8 +26,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import type { DesignDocument, PageDocument } from "@designos/core";
-import { Render } from "@designos/renderer-vue";
-import { tailwindThemeVariables } from "../../shared-tailwind/tailwind-runtime";
+import { designStyle, Render } from "@designos/renderer-vue";
 import { vueComponents } from "./components";
 import designJson from "./generated/tailwind/design.json";
 import pagesJson from "./generated/tailwind/pages.json";
@@ -44,7 +43,7 @@ function normalizePath(path: string) {
 
 const pathname = ref(normalizePath(window.location.pathname));
 const currentPage = computed(() => site.pages.find((page) => normalizePath(page.path) === pathname.value) ?? site.pages[0]!);
-const themeStyle = tailwindThemeVariables(design);
+const themeStyle = designStyle(design);
 
 function navigate(event: MouseEvent, path: string) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
