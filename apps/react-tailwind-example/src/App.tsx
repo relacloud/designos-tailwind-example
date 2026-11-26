@@ -1,7 +1,6 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import type { DesignDocument, PageDocument } from "@designos/core";
-import { Render } from "@designos/renderer-react";
-import { tailwindThemeVariables } from "../../shared-tailwind/tailwind-runtime";
+import { designStyle, Render } from "@designos/renderer-react";
 import { reactComponents } from "./components";
 import designJson from "./generated/tailwind/design.json";
 import pagesJson from "./generated/tailwind/pages.json";
@@ -19,7 +18,7 @@ function normalizePath(path: string) {
 export default function App() {
   const [pathname, setPathname] = useState(() => normalizePath(window.location.pathname));
   const currentPage = site.pages.find((page) => normalizePath(page.path) === pathname) ?? site.pages[0]!;
-  const themeStyle = tailwindThemeVariables(design) as CSSProperties;
+  const themeStyle = designStyle(design) as CSSProperties;
 
   useEffect(() => {
     const handlePopState = () => setPathname(normalizePath(window.location.pathname));
