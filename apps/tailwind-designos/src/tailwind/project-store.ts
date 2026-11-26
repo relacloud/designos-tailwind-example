@@ -3,10 +3,12 @@ import type { PageDocument } from "@designos/core";
 import type { ThemeConfig } from "./blocks/types";
 import { defaultTheme } from "./theme-presets";
 
-export const PROJECTS_STORAGE_KEY = "tailwind-designos:projects:v1";
+export const PROJECTS_STORAGE_KEY = "tailwind-designos:projects:v2";
+export const PROJECT_DESIGNS_STORAGE_KEY = "tailwind-designos:project-designs:v1";
 const LEGACY_DRAFT_KEY = "designos-page";
 const LEGACY_DESIGN_KEY = "tailwind-designos:site-design";
-const PROJECT_COLLECTION_VERSION = 1;
+const PROJECT_COLLECTION_VERSION = 2;
+const PROJECT_DESIGNS_VERSION = 1;
 const THEME_COLOR_KEYS = ["bg0", "bg1", "bg2", "bg3", "bg4", "bg5", "text0", "text1", "text2", "text3", "accent", "accentDim", "borderDefault", "borderSubtle", "borderHover"] as const;
 const THEME_FONT_KEYS = ["fontSans", "fontDisplay", "fontMono"] as const;
 
@@ -39,6 +41,14 @@ export interface TailwindProject {
   designRevision?: string;
   settings: Record<string, unknown>;
   deployment?: { url?: string; deploymentId?: string; deployedAt?: string };
+}
+
+type PersistedProject = Omit<TailwindProject, "theme" | "designRevision">;
+interface PersistedProjectDesign {
+  projectId: string;
+  siteId: string;
+  theme: ThemeConfig;
+  revision?: string;
 }
 
 export interface ProjectStorageLike {
@@ -99,6 +109,19 @@ function isProject(value: unknown): value is TailwindProject {
     (value.status === "draft" || value.status === "published") && typeof value.updatedAt === "string" &&
     typeof value.activePageId === "string" && Array.isArray(value.pages) && value.pages.length > 0 && value.pages.every(isProjectPage) &&
     isRecord(value.theme) && isRecord(value.settings);
+}
+
+function isPersistedProject(value: unknown): value is PersistedProject {
+  if (!isRecord(value)) return false;
+  return typeof value.id === "string" && typeof value.siteId === "string" && typeof value.name === "string" &&
+    (value.status === "draft" || value.status === "published") && typeof value.updatedAt === "string" &&
+    typeof value.activePageId === "string" && Array.isArray(value.pages) && value.pages.length > 0 && value.pages.every(isProjectPage) &&
+    isRecord(value.settings);
+}
+
+function isPersistedProjectDesign(value: unknown): value is PersistedProjectDesign {
+  if (!isRecord(value)) return false;
+  return typeof value.projectId === "string" && typeof value.siteId === "string" && isRecord(value.theme);
 }
 
 function readLegacyTheme(storage: ProjectStorageLike, fallback: ThemeConfig): { theme: ThemeConfig; revision?: string } {
@@ -176,8 +199,23 @@ export function loadProjectCollection(
   if (raw !== null) {
     try {
       const collection: unknown = JSON.parse(raw);
-      if (isRecord(collection) && collection.version === PROJECT_COLLECTION_VERSION && Array.isArray(collection.projects) && collection.projects.every(isProject)) {
-        return { projects: collection.projects.map((project) => ({ ...project, theme: normalizeTheme(project.theme) })), persistenceAvailable: true };
+      if (isRecord(collection) && collection.version === PROJECT_COLLECTION_VERSION && Array.isArray(collection.projects) && collection.projects.every(isPersistedProject)) {
+        const designsRaw = storage.getItem(PROJECT_DESIGNS_STORAGE_KEY);
+        const designsParsed: unknown = designsRaw ? JSON.parse(designsRaw) : undefined;
+        const designs = isRecord(designsParsed) && designsParsed.version === PROJECT_DESIGNS_VERSION && Array.isArray(designsParsed.designs) && designsParsed.designs.every(isPersistedProjectDesign)
+          ? new Map(designsParsed.designs.map((design) => [design.projectId, design]))
+          : new Map<string, PersistedProjectDesign>();
+        return {
+          projects: collection.projects.map((project) => {
+            const design = designs.get(project.id);
+            return { ...project, theme: normalizeTheme(design?.theme), designRevision: design?.revision };
+          }),
+          persistenceAvailable: true,
+        };
+      }
+      if (isRecord(collection) && collection.version === 1 && Array.isArray(collection.projects) && collection.projects.every(isProject)) {
+        const migrated = collection.projects.map((project) => ({ ...project, theme: normalizeTheme(project.theme) }));
+        return { projects: migrated, persistenceAvailable: saveProjectCollection(storage, migrated) };
       }
     } catch {
       // Preserve malformed storage; the dashboard remains usable in memory below.
@@ -186,7 +224,8 @@ export function loadProjectCollection(
   }
 
   try {
-    storage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify({ version: PROJECT_COLLECTION_VERSION, projects: [initial] }));
+    storage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify({ version: PROJECT_COLLECTION_VERSION, projects: [stripProjectDesign(initial)] }));
+    storage.setItem(PROJECT_DESIGNS_STORAGE_KEY, JSON.stringify({ version: PROJECT_DESIGNS_VERSION, designs: [projectDesign(initial)] }));
     return { projects: [initial], persistenceAvailable: true };
   } catch {
     return { projects: [initial], persistenceAvailable: false, warning: "Tailwind could not save to browser storage. Changes will remain in memory for this session." };
@@ -196,11 +235,30 @@ export function loadProjectCollection(
 export function saveProjectCollection(storage: ProjectStorageLike | null, projects: TailwindProject[]): boolean {
   if (!storage) return false;
   try {
-    storage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify({ version: PROJECT_COLLECTION_VERSION, projects }));
+    storage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify({ version: PROJECT_COLLECTION_VERSION, projects: projects.map(stripProjectDesign) }));
+    return saveProjectDesignCollection(storage, projects);
+  } catch {
+    return false;
+  }
+}
+
+export function saveProjectDesignCollection(storage: ProjectStorageLike | null, projects: TailwindProject[]): boolean {
+  if (!storage) return false;
+  try {
+    storage.setItem(PROJECT_DESIGNS_STORAGE_KEY, JSON.stringify({ version: PROJECT_DESIGNS_VERSION, designs: projects.map(projectDesign) }));
     return true;
   } catch {
     return false;
   }
+}
+
+function stripProjectDesign(project: TailwindProject): PersistedProject {
+  const { theme: _theme, designRevision: _revision, ...pageProject } = project;
+  return pageProject;
+}
+
+function projectDesign(project: TailwindProject): PersistedProjectDesign {
+  return { projectId: project.id, siteId: project.siteId, theme: normalizeTheme(project.theme), revision: project.designRevision };
 }
 
 function withFreshPageIds(document: PageDocument, title?: string): PageDocument {
