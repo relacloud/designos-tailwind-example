@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const repoRootReal = realpathSync(repoRoot);
+const kitRoot = resolve(repoRoot, "packages/tailwind-kit");
+const kitRootReal = realpathSync(kitRoot);
 const errors = [];
 
 function fail(message) {
@@ -49,7 +51,7 @@ function resolvePackageFile(value, base, label) {
   }
 
   const candidate = resolve(base, value);
-  if (!isWithin(repoRoot, candidate) || !existsSync(candidate)) {
+  if (!isWithin(kitRoot, candidate) || !existsSync(candidate)) {
     fail(
       `${label} does not resolve to an existing path inside the kit: ${value}`,
     );
@@ -57,7 +59,7 @@ function resolvePackageFile(value, base, label) {
   }
 
   const candidateReal = realpathSync(candidate);
-  if (!isWithin(repoRootReal, candidateReal)) {
+  if (!isWithin(kitRootReal, candidateReal)) {
     fail(`${label} resolves outside the kit through a symlink: ${value}`);
     return null;
   }
@@ -80,8 +82,8 @@ function assertRelativeOutputPath(value, label) {
   }
 }
 
-const kitPath = resolve(repoRoot, "designos.kit.json");
-const packagePath = resolve(repoRoot, "package.json");
+const kitPath = resolve(kitRoot, "designos.kit.json");
+const packagePath = resolve(kitRoot, "package.json");
 const kit = readJson(kitPath, "designos.kit.json");
 const packageJson = readJson(packagePath, "package.json");
 
@@ -114,7 +116,7 @@ if (!kit.designos || typeof kit.designos.kit !== "string")
 
 const compilerProjectPath = resolvePackageFile(
   kit.compilerProject,
-  repoRoot,
+  kitRoot,
   "compilerProject",
 );
 let project = null;
@@ -188,12 +190,12 @@ if (project && compilerRoot) {
       }
       const source = resolvePackageFile(
         component.source,
-        repoRoot,
+        kitRoot,
         `${label}.source`,
       );
       const manifest = resolvePackageFile(
         component.manifest,
-        repoRoot,
+        kitRoot,
         `${label}.manifest`,
       );
       if (source && !component.source.endsWith(".lite.tsx"))
@@ -276,12 +278,12 @@ if (project && compilerRoot) {
 
 if (kit.editor && typeof kit.editor === "object") {
   if (kit.editor.catalog)
-    resolvePackageFile(kit.editor.catalog, repoRoot, "editor.catalog");
+    resolvePackageFile(kit.editor.catalog, kitRoot, "editor.catalog");
   if (kit.editor.previews && typeof kit.editor.previews === "object") {
     for (const [type, path] of Object.entries(kit.editor.previews)) {
       resolvePackageFile(
         path,
-        repoRoot,
+        kitRoot,
         `editor.previews[${JSON.stringify(type)}]`,
       );
       if (!kit.components.some((component) => component.type === type))

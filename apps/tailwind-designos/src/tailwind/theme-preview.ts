@@ -1,4 +1,4 @@
-import type { ThemeConfig } from "./blocks/types";
+import type { ThemeConfig } from "@designos/tailwind-kit/editor";
 
 type Theme = Partial<ThemeConfig>;
 

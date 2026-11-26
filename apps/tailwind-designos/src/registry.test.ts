@@ -2,10 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { buildDefaultProps, validateNodeProps } from "@designos/core";
-import { createTailwindRegistry } from "./registry";
-import { tailwindComponents } from "./tailwind/components";
-import { blockMetadata } from "./tailwind/block-metadata";
-import { FeaturesBlock } from "./tailwind/blocks/features/FeaturesBlock";
+import { blockMetadata, createTailwindRegistry, FeaturesBlock, tailwindComponents } from "@designos/tailwind-kit/editor";
 
 describe("Tailwind DesignOS field schemas", () => {
   const registry = createTailwindRegistry();
@@ -134,7 +131,7 @@ describe("Tailwind DesignOS field schemas", () => {
     expect(simpleCta).toContain("text-center");
     expect(simpleCta).toContain("Simple call to action");
     expect(simpleCta).toContain("Supporting copy");
-    expect(simpleCta).toContain('aria-hidden="true"');
+    expect(simpleCta).toContain("<button");
     expect(splitCta).toContain("reveal-scale");
     expect(splitCta).toContain("bg-bg-2");
     expect(splitCta).toContain("Split call to action");
