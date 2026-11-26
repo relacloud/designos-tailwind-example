@@ -2,8 +2,16 @@
 
 Examples and runtime applications for DesignOS built with Tailwind CSS.
 
-The publishable DesignOS framework packages live in the [`design-os`](https://github.com/relacloud/design-os) repository. This repository contains the example applications and supporting Tailwind assets only.
+The reusable framework-neutral Tailwind component kit lives in [`packages/tailwind-kit`](packages/tailwind-kit). It owns the canonical `.lite.tsx` sources, component manifests, compiler project, global/component styles, and the editor integration subpath. The authoring app consumes `@designos/tailwind-kit/editor`; its page/design editing, persistence, and publisher callbacks remain app-owned.
 
-`apps/tailwind-designos` is the authoring application and owns the published DesignOS compiler CLI. The React, Vue, and Laravel directories are independent consumer applications. Compile a target from the authoring app, then copy the generated directory from `apps/tailwind-designos/dist/designos/<target>/` into the matching example application's generated-artifact directory. Consumer builds do not invoke the compiler or reach into the authoring app.
+Compile target artifacts from the kit package:
 
-The repository-root [`designos.kit.json`](designos.kit.json) is the kit catalog for the canonical framework-neutral Tailwind sources. It inventories the active compiler project without moving its files. Run `pnpm kit:validate` to check package metadata, component identities, source/manifest paths, declared assets and styles, and consistency with the compiler project. The same check runs in CI.
+```bash
+pnpm --filter @designos/tailwind-kit compile:react
+pnpm --filter @designos/tailwind-kit compile:vue
+pnpm --filter @designos/tailwind-kit compile:blade
+```
+
+The compiler writes to `packages/tailwind-kit/dist/designos/<target>/`. Copy the selected target output manually into the corresponding consumer application's documented generated-artifact directory. React, Vue, and Laravel applications stay independently runnable, use their own renderer, and do not import kit source or invoke the compiler during their builds. Do not edit copied generated artifacts; refresh them from kit output when the kit changes.
+
+Run `pnpm kit:validate` to validate the kit manifest, component identities and paths, resource declarations, and agreement with the compiler project. The same check runs in CI. No package publication is part of this repository workflow.
