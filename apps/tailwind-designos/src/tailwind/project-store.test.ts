@@ -3,6 +3,7 @@ import { createPage } from "@designos/core";
 import { defaultTheme } from "./theme-presets";
 import {
   PROJECTS_STORAGE_KEY,
+  PROJECT_DESIGNS_STORAGE_KEY,
   createBlankProject,
   createMultiPageTemplateProject,
   createProjectPage,
@@ -186,5 +187,20 @@ describe("Tailwind project repository", () => {
     expect(result.persistenceAvailable).toBe(true);
     expect(result.projects[0]?.id).toBe(project.id);
     expect(result.projects[0]?.pages[0]?.document.meta.title).toBe("Persistent site");
+  });
+
+  it("stores page projects and global designs in separate records", () => {
+    const storage = new MemoryStorage();
+    const project = createBlankProject("Independent records");
+    project.theme.accent = "#123456";
+    project.designRevision = "design-7";
+
+    expect(saveProjectCollection(storage, [project])).toBe(true);
+    const persistedPages = JSON.parse(storage.getItem(PROJECTS_STORAGE_KEY) ?? "{}");
+    const persistedDesigns = JSON.parse(storage.getItem(PROJECT_DESIGNS_STORAGE_KEY) ?? "{}");
+
+    expect(persistedPages.projects[0].theme).toBeUndefined();
+    expect(persistedPages.projects[0].designRevision).toBeUndefined();
+    expect(persistedDesigns.designs).toEqual([{ projectId: project.id, siteId: project.siteId, theme: project.theme, revision: "design-7" }]);
   });
 });
