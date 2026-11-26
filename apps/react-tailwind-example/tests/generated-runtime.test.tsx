@@ -3,6 +3,7 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
+import App from "../src/App";
 import generatedComponents from "../src/generated/tailwind/react/components";
 
 const { hero: Hero, features: Features, cta: CallToAction, navbar: Navbar, footer: Footer } = generatedComponents;
@@ -10,6 +11,16 @@ const { hero: Hero, features: Features, cta: CallToAction, navbar: Navbar, foote
 afterEach(cleanup);
 
 describe("generated React runtime", () => {
+  it("renders the generated homepage through the installed renderer API", () => {
+    render(<App />);
+    expect(
+      screen.getByRole("heading", { name: "A calmer way to move work forward." }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation", { name: "Example site pages" }),
+    ).toBeInTheDocument();
+  });
+
   it("renders centered Hero output and preserves supplied props and variant", () => {
     const { rerender } = render(<Hero headline="Build websites with JSON" variant="centered" primaryCta="Try it" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Build websites with JSON");
