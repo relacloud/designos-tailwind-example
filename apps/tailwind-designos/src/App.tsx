@@ -4,7 +4,7 @@ import { validatePage } from "@designos/core";
 import type { PageDocument } from "@designos/core";
 import { Editor, useEditorStore } from "@designos/editor";
 import type { DesignPublisher, PagePublisher } from "@designos/editor";
-import type { ThemeConfig } from "./tailwind/blocks/types";
+import { tailwindComponents, tailwindRegistry as registry, type ThemeConfig } from "@designos/tailwind-kit/editor";
 import { defaultTheme, resolveTheme } from "./tailwind/theme-presets";
 import { TailwindThemeDesignPanel } from "./tailwind/ThemeDesignPanel";
 import { PageSwitcher } from "./tailwind/PageSwitcher";
@@ -12,8 +12,6 @@ import { getTailwindPreviewStyles } from "./tailwind/theme-preview";
 import { createLocalDemoPublisher, readLocalDemoRevision } from "../../shared-tailwind/local-demo-publisher";
 import { createMemoryPageHistory } from "../../shared-tailwind/local-demo-history";
 import multiPageSiteJson from "./tailwind/multipage-site.json";
-import registry from "./registry";
-import { tailwindComponents } from "./tailwind/components";
 import { createTailwindAgent } from "./page-agent";
 import { TailwindDashboard } from "./tailwind/Dashboard";
 import {

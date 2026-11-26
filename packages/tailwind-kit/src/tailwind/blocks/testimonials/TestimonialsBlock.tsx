@@ -129,6 +129,8 @@ function TestimonialsCarousel({ props }: { props: TestimonialsProps }) {
           {/* Navigation */}
           <div className="flex items-center justify-center gap-4 mt-6">
             <button
+              type="button"
+              aria-label="Previous testimonial"
               onClick={() => goTo(safeIndex - 1)}
               className="w-8 h-8 rounded-full border border-border-default bg-bg-2 flex items-center justify-center text-text-2 hover:text-text-0 hover:border-border-hover transition-colors"
             >
@@ -138,6 +140,8 @@ function TestimonialsCarousel({ props }: { props: TestimonialsProps }) {
               {items.map((_, i) => (
                 <button
                   key={i}
+                  type="button"
+                  aria-label={`Show testimonial ${i + 1}`}
                   onClick={() => goTo(i)}
                   className={`w-2 h-2 rounded-full transition-colors ${
                     i === safeIndex ? 'bg-green' : 'bg-bg-4 hover:bg-bg-5'
@@ -146,6 +150,8 @@ function TestimonialsCarousel({ props }: { props: TestimonialsProps }) {
               ))}
             </div>
             <button
+              type="button"
+              aria-label="Next testimonial"
               onClick={() => goTo(safeIndex + 1)}
               className="w-8 h-8 rounded-full border border-border-default bg-bg-2 flex items-center justify-center text-text-2 hover:text-text-0 hover:border-border-hover transition-colors"
             >
