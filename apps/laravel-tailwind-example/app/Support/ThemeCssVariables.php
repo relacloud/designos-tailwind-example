@@ -32,9 +32,14 @@ final class ThemeCssVariables
         'borderDefault' => '#2a2a2f', 'borderSubtle' => '#1f1f24', 'borderHover' => '#3a3a3f',
     ];
 
-    /** @param array<string, mixed> $theme */
-    public static function fromArray(array $theme): string
+    /** @param array<string, mixed> $tokens DesignDocument tokens grouped by category. */
+    public static function fromArray(array $tokens): string
     {
+        $theme = array_merge(
+            is_array($tokens['colors'] ?? null) ? $tokens['colors'] : [],
+            is_array($tokens['fonts'] ?? null) ? $tokens['fonts'] : [],
+            is_array($tokens['radii'] ?? null) ? $tokens['radii'] : [],
+        );
         $colors = [];
         foreach (self::COLOR_TOKENS as $key => $token) {
             $colors[$key] = self::safeColor($theme[$key] ?? null, self::COLOR_DEFAULTS[$key]);

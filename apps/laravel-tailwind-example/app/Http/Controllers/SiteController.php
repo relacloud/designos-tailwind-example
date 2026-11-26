@@ -22,11 +22,11 @@ final class SiteController
 
     public function __invoke(?string $path = null): View
     {
-        $site = $this->sites->load();
+        $design = $this->sites->loadDesign();
+        $site = $this->sites->loadPages();
         $requestedPath = $path === null || trim($path, '/') === ''
             ? '/'
             : '/' . trim($path, '/');
-
         $currentPage = null;
         foreach ($site['pages'] as $page) {
             $pagePath = '/' . trim((string) $page['path'], '/');
@@ -38,18 +38,18 @@ final class SiteController
                 break;
             }
         }
-
         abort_if($currentPage === null, 404);
-
-        $document = $currentPage['document'];
+        $pageDocument = $currentPage['document'];
         $registry = $this->componentRegistry->load();
         $pageHtml = $this->renderer->render(
-            $document,
+            $pageDocument,
+            $design,
             $registry['components'],
             [
                 'registry' => $registry['registry'],
                 'context' => [
                     'site' => $site,
+                    'design' => $design,
                     'currentPage' => $currentPage,
                 ],
             ],
@@ -57,9 +57,10 @@ final class SiteController
 
         return view('site', [
             'site' => $site,
+            'design' => $design,
             'currentPage' => $currentPage,
-            'pageTitle' => $document['meta']['title'] ?? ($currentPage['name'] . ' — ' . $site['name']),
-            'themeCss' => ThemeCssVariables::fromArray(is_array($site['theme'] ?? null) ? $site['theme'] : []),
+            'pageTitle' => $pageDocument['meta']['title'] ?? ($currentPage['name'] . ' — ' . $site['name']),
+            'themeCss' => ThemeCssVariables::fromArray($design['tokens']),
             'pageHtml' => new HtmlString($pageHtml),
         ]);
     }

@@ -10,6 +10,7 @@ use Tests\TestCase;
 
 final class BladePageRendererTest extends TestCase
 {
+    private array $design = ['schemaVersion' => '1', 'siteId' => 'test-site', 'tokens' => []];
     protected function setUp(): void
     {
         parent::setUp();
@@ -28,6 +29,7 @@ final class BladePageRendererTest extends TestCase
 
         $html = app(BladePageRenderer::class)->render(
             $document,
+            $this->design,
             ['Shell' => 'fixture.parent', 'Text' => 'fixture.text'],
             ['registry' => [
                 'Shell' => [
@@ -58,6 +60,7 @@ final class BladePageRendererTest extends TestCase
 
         $html = app(BladePageRenderer::class)->render(
             $document,
+            $this->design,
             ['Shell' => 'fixture.parent', 'Text' => 'fixture.text'],
             ['registry' => [
                 'Shell' => [
@@ -85,7 +88,7 @@ final class BladePageRendererTest extends TestCase
             ],
         ];
 
-        $html = app(BladePageRenderer::class)->render($document, ['Text' => 'fixture.text']);
+        $html = app(BladePageRenderer::class)->render($document, $this->design, ['Text' => 'fixture.text']);
 
         $this->assertStringContainsString('Still visible', $html);
         $this->assertStringNotContainsString('Laravel', $html);
@@ -94,6 +97,6 @@ final class BladePageRendererTest extends TestCase
     public function test_malformed_page_documents_are_rejected(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        app(BladePageRenderer::class)->render(['root' => []], []);
+        app(BladePageRenderer::class)->render(['root' => []], $this->design, []);
     }
 }

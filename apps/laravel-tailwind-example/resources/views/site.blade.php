@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="{{ $site['theme']['bg0'] ?? '#09090b' }}">
+    <meta name="theme-color" content="{{ $design['tokens']['colors']['bg0'] ?? '#09090b' }}">
     <title>{{ $pageTitle }}</title>
     @php
         $manifestPath = public_path('build/manifest.json');
