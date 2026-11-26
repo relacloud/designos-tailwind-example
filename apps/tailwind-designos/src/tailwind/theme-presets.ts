@@ -1,4 +1,4 @@
-import type { ThemeConfig } from "./blocks/types";
+import type { ThemeConfig } from "@designos/tailwind-kit/editor";
 
 export const defaultTheme: ThemeConfig = {
   bg0: "#09090b", bg1: "#0f0f12", bg2: "#18181b", bg3: "#1e1e23", bg4: "#27272a", bg5: "#303036",

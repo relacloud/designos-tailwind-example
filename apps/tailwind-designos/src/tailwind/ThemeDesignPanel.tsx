@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import type { DesignPanelProps } from "@designos/editor";
-import type { ThemeConfig } from "./blocks/types";
+import type { ThemeConfig } from "@designos/tailwind-kit/editor";
 import { googleFontOptions, resolveTheme, themePresets } from "./theme-presets";
 
 type Theme = Partial<ThemeConfig>;
