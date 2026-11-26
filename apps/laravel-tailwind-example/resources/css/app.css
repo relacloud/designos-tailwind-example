@@ -1,5 +1,4 @@
-@import 'tailwindcss';
-@source '../views/**/*.blade.php';
+@import '../views/vendor/designos/styles/designos.css';
 
 :root {
     font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
