@@ -1,5 +1,11 @@
 {
   "schemaVersion": "2",
+  "styles": [
+    {
+      "source": "src/tailwind-runtime.generated.css",
+      "outputPath": "styles/designos.css"
+    }
+  ],
   "components": [
     {
       "source": "src/tailwind/Page.lite.tsx",

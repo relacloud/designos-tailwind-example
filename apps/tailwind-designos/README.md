@@ -48,7 +48,7 @@ pnpm --filter tailwind-designos compile:blade
 
 The generated artifacts are written to `dist/designos/<target>`. Copy the target output into the corresponding example application's documented generated-artifact directory. The copied files are the consumer application's input and must be refreshed whenever the shared `.lite.tsx` sources change.
 
-The compiler output is portable: it contains generated components plus the component manifests or registry required by the matching published renderer. Do not edit generated files in the consumer applications.
+The compiler output is portable: it contains generated components, the static `styles/designos.css` artifact, and the component manifests or registry required by the matching published renderer. Do not edit generated files in the consumer applications. The stylesheet is copied with the target output; consumers do not run Tailwind source scanning or the DesignOS compiler.
 
 After copying the relevant target artifacts, run either client example independently from the repository root:
 
