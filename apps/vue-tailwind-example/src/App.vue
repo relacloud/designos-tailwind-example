@@ -18,22 +18,24 @@
       </nav>
     </header>
     <main class="runtime-canvas">
-      <Render :data="currentPage.document" :components="vueComponents" />
+      <Render :page="currentPage.document" :design="design" :components="vueComponents" />
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
-import type { PageDocument } from "@designos/core";
+import type { DesignDocument, PageDocument } from "@designos/core";
 import { Render } from "@designos/renderer-vue";
-import { tailwindThemeVariables, type TailwindRuntimeTheme } from "../../shared-tailwind/tailwind-runtime";
+import { tailwindThemeVariables } from "../../shared-tailwind/tailwind-runtime";
 import { vueComponents } from "./components";
-import siteJson from "./generated/tailwind/site.json";
+import designJson from "./generated/tailwind/design.json";
+import pagesJson from "./generated/tailwind/pages.json";
 
 type RuntimePage = { id: string; name: string; path: string; document: PageDocument };
-type RuntimeSite = { name: string; theme: TailwindRuntimeTheme; pages: RuntimePage[] };
-const site = siteJson as RuntimeSite;
+type RuntimePages = { siteId: string; name: string; pages: RuntimePage[] };
+const design = designJson as DesignDocument;
+const site = pagesJson as RuntimePages;
 
 function normalizePath(path: string) {
   const normalized = `/${path.split("/").filter(Boolean).join("/")}`;
@@ -42,7 +44,7 @@ function normalizePath(path: string) {
 
 const pathname = ref(normalizePath(window.location.pathname));
 const currentPage = computed(() => site.pages.find((page) => normalizePath(page.path) === pathname.value) ?? site.pages[0]!);
-const themeStyle = tailwindThemeVariables(site.theme);
+const themeStyle = tailwindThemeVariables(design);
 
 function navigate(event: MouseEvent, path: string) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
