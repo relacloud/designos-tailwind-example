@@ -1,13 +1,15 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
-import type { PageDocument } from "@designos/core";
+import type { DesignDocument, PageDocument } from "@designos/core";
 import { Render } from "@designos/renderer-react";
-import { tailwindThemeVariables, type TailwindRuntimeTheme } from "../../shared-tailwind/tailwind-runtime";
+import { tailwindThemeVariables } from "../../shared-tailwind/tailwind-runtime";
 import { reactComponents } from "./components";
-import siteJson from "./generated/tailwind/site.json";
+import designJson from "./generated/tailwind/design.json";
+import pagesJson from "./generated/tailwind/pages.json";
 
 type RuntimePage = { id: string; name: string; path: string; document: PageDocument };
-type RuntimeSite = { name: string; theme: TailwindRuntimeTheme; pages: RuntimePage[] };
-const site = siteJson as RuntimeSite;
+type RuntimePages = { siteId: string; name: string; pages: RuntimePage[] };
+const design = designJson as DesignDocument;
+const site = pagesJson as RuntimePages;
 
 function normalizePath(path: string) {
   const normalized = `/${path.split("/").filter(Boolean).join("/")}`;
@@ -17,7 +19,7 @@ function normalizePath(path: string) {
 export default function App() {
   const [pathname, setPathname] = useState(() => normalizePath(window.location.pathname));
   const currentPage = site.pages.find((page) => normalizePath(page.path) === pathname) ?? site.pages[0]!;
-  const themeStyle = tailwindThemeVariables(site.theme) as CSSProperties;
+  const themeStyle = tailwindThemeVariables(design) as CSSProperties;
 
   useEffect(() => {
     const handlePopState = () => setPathname(normalizePath(window.location.pathname));
@@ -60,7 +62,7 @@ export default function App() {
         </nav>
       </header>
       <main className="runtime-canvas">
-        <Render data={currentPage.document} components={reactComponents} />
+        <Render page={currentPage.document} design={design} components={reactComponents} />
       </main>
     </div>
   );
