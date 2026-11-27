@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { validatePage } from "@designos/core";
+import { validateDesign, validatePage } from "@designos/core";
 import type { PageDocument } from "@designos/core";
 import { Editor, useEditorStore } from "@designos/editor";
 import type { DesignPublisher, PagePublisher } from "@designos/editor";
-import { tailwindComponents, tailwindRegistry as registry, type ThemeConfig } from "@designos/tailwind-kit/editor";
-import { defaultTheme, resolveTheme } from "./tailwind/theme-presets";
-import { TailwindThemeDesignPanel } from "./tailwind/ThemeDesignPanel";
+import { tailwindComponents, tailwindRegistry as registry } from "@designos/tailwind-kit/editor";
+import { defaultTheme, tailwindDesignManifest } from "./tailwind/theme-presets";
+import { designDocumentToTheme, TAILWIND_KIT_ID, themeToDesignDocument } from "./tailwind/design-document";
 import { PageSwitcher } from "./tailwind/PageSwitcher";
 import { getTailwindPreviewStyles } from "./tailwind/theme-preview";
 import { createLocalDemoPublisher, readLocalDemoRevision } from "./demo/local-demo-publisher";
@@ -32,7 +32,7 @@ import {
 } from "./tailwind/project-store";
 import type { TailwindProject, ProjectPageTemplate, ProjectStorageLike } from "./tailwind/project-store";
 
-const tailwindSite = multiPageSiteJson as { name: string; theme: ThemeConfig; pages: ProjectPageTemplate[] };
+const tailwindSite = multiPageSiteJson as { name: string; pages: ProjectPageTemplate[] };
 const tailwindStarter = tailwindSite.pages[0]!.document as PageDocument;
 const publisherNamespace = "tailwind-designos";
 const pageAgent = createTailwindAgent();
@@ -83,7 +83,7 @@ function removeLocalPageDraft(storage: ProjectStorageLike | null, projectId: str
 }
 
 function readInitialProjects() {
-  return loadProjectCollection(getStorage(), tailwindStarter, tailwindSite.theme, tailwindSite.pages);
+  return loadProjectCollection(getStorage(), tailwindStarter, defaultTheme, tailwindSite.pages);
 }
 
 export default function App() {
@@ -168,7 +168,7 @@ export default function App() {
   }, [commitProjects, openProject]);
 
   const createTemplate = useCallback(() => {
-    const project = createMultiPageTemplateProject(tailwindSite.pages, tailwindSite.theme, tailwindSite.name);
+    const project = createMultiPageTemplateProject(tailwindSite.pages, defaultTheme, tailwindSite.name);
     commitProjects((current) => [...current, project]);
     openProject(project);
   }, [commitProjects, openProject]);
@@ -218,8 +218,8 @@ export default function App() {
         if (expectedRevision !== undefined && current?.designRevision !== expectedRevision) {
           throw new Error("This site design has a newer saved revision. Reopen the project before saving again.");
         }
-        if (typeof design !== "object" || design === null || Array.isArray(design)) throw new Error("The design value is not a valid Tailwind theme.");
-        const theme = resolveTheme(design as Partial<ThemeConfig>);
+        if (!validateDesign(design).valid || design.siteId !== siteId) throw new Error("The design value is not a valid Tailwind design document.");
+        const theme = designDocumentToTheme(design);
         const revision = `design-${Date.now()}`;
         commitProjects((items) => updateProjectTheme(items, activeProject.id, theme, revision));
         return { revision };
@@ -299,10 +299,11 @@ export default function App() {
         draftStorageKey={getProjectDraftKey(activeProject.id, activePage.id)}
         history={history}
         design={{
-          initialValue: activeProject.theme,
+          initialValue: themeToDesignDocument(activeProject.theme, activeProject.siteId),
           siteId: activeProject.siteId,
           expectedRevision: activeProject.designRevision,
-          Panel: TailwindThemeDesignPanel,
+          manifest: tailwindDesignManifest,
+          kitId: TAILWIND_KIT_ID,
           getPreviewStyles: getTailwindPreviewStyles,
           publisher: designPublisher,
         }}

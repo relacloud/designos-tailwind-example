@@ -1,6 +1,6 @@
 {
-  "$schema": "https://raw.githubusercontent.com/relacloud/design-os/main/schemas/designos.kit.schema.json",
-  "schemaVersion": "1",
+  "$schema": "https://raw.githubusercontent.com/relacloud/design-os/main/schemas/designos.kit.schema.v2.json",
+  "schemaVersion": "2",
   "id": "@designos/tailwind-kit",
   "name": "DesignOS Tailwind Component Kit",
   "version": "0.1.0",
@@ -8,10 +8,10 @@
   "license": "MIT",
   "compilerProject": "designos.project.json",
   "designos": {
-    "kit": "^1.0.0",
-    "core": "^0.1.0",
+    "kit": "^2.0.0",
+    "core": "^0.2.0",
     "compiler": "^0.2.0",
-    "editor": "^0.1.0"
+    "editor": "^0.2.0"
   },
   "components": [
     {
@@ -140,5 +140,8 @@
       "exportName": "Video",
       "manifest": "src/tailwind/blocks/video/Video.designos.json"
     }
-  ]
+  ],
+  "design": {
+    "manifest": "designos.design.json"
+  }
 }

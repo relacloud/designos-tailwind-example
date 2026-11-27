@@ -7,7 +7,7 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "kit:validate": "designos kit validate --root packages/tailwind-kit",
+    "kit:validate": "node scripts/validate-kit.mjs",
     "typecheck": "turbo run typecheck",
     "clean": "turbo run clean"
   },
