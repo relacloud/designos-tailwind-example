@@ -12,6 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check out the version-two validator source
+        uses: actions/checkout@v4
+        with:
+          repository: relacloud/design-os
+          ref: c35679e9bf69e7f87e27793403548859eaac5419
+          path: .designos-validator
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -20,5 +26,11 @@ jobs:
           version: 9.15.5
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Install validator dependencies
+        working-directory: .designos-validator
+        run: pnpm install --frozen-lockfile
+      - name: Build the version-two validator
+        working-directory: .designos-validator
+        run: pnpm --filter @designos/compiler-cli... build
       - name: Validate the component kit contract
         run: pnpm kit:validate
