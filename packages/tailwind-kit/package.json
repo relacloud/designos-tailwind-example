@@ -30,7 +30,7 @@
     "sonner": "^2.0.8"
   },
   "devDependencies": {
-    "@designos/compiler-cli": "^0.2.0",
+    "@designos/compiler-cli": "^0.3.0",
     "@types/react": "^19.3.0"
   },
   "peerDependencies": {
