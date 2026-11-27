@@ -10,7 +10,7 @@
   "designos": {
     "kit": "^1.0.0",
     "core": "^0.1.0",
-    "compiler": "^0.1.1",
+    "compiler": "^0.2.0",
     "editor": "^0.1.0"
   },
   "components": [
@@ -140,8 +140,5 @@
       "exportName": "Video",
       "manifest": "src/tailwind/blocks/video/Video.designos.json"
     }
-  ],
-  "editor": {
-    "catalog": "src/tailwind/block-metadata.ts"
-  }
+  ]
 }
