@@ -7,6 +7,7 @@ From the monorepo root:
 ```bash
 pnpm --filter vue-tailwind-example dev
 pnpm --filter vue-tailwind-example build
+pnpm --filter vue-tailwind-example test:runtime
 ```
 
 The page fixture intentionally remains authored as DesignOS JSON; only the component implementations are Vue-specific.
