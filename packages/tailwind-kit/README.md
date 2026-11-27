@@ -21,4 +21,4 @@ pnpm --filter @designos/tailwind-kit compile:blade
 
 The compiler writes target outputs under `packages/tailwind-kit/dist/designos/<target>/`. Copy the selected output manually into the matching React, Vue, or Laravel example's generated-artifact directory. Consumers must use those generated files as-is through their own renderer; do not edit them or import this package's source tree from consumer applications.
 
-Run `pnpm kit:validate` at the repository root to check manifest/package agreement, safe source and resource paths, component manifest identity, and compiler-project inventory parity. Compilation and validation do not publish, tag, or upload a package. Package publication remains deferred until the architecture and release plan are approved.
+Run `pnpm kit:validate` at the repository root to validate this kit with the published DesignOS CLI. The command checks the kit manifest, safe paths, component identity, resources, and compiler-project inventory without compiling or writing artifacts. Publication of the Tailwind kit itself remains deferred until the architecture and release plan are approved.
