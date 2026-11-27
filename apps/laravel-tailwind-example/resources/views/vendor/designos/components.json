@@ -1,0 +1,23 @@
+{
+  "Page": "designos::components/Page",
+  "banner": "designos::components/Banner",
+  "container": "designos::components/Container",
+  "cta": "designos::components/Cta",
+  "divider": "designos::components/Divider",
+  "contact": "designos::components/Contact",
+  "content": "designos::components/Content",
+  "faq": "designos::components/Faq",
+  "features": "designos::components/Features",
+  "footer": "designos::components/Footer",
+  "gallery": "designos::components/Gallery",
+  "hero": "designos::components/Hero",
+  "image": "designos::components/Image",
+  "logocloud": "designos::components/Logocloud",
+  "navbar": "designos::components/Navbar",
+  "newsletter": "designos::components/Newsletter",
+  "pricing": "designos::components/Pricing",
+  "stats": "designos::components/Stats",
+  "team": "designos::components/Team",
+  "testimonials": "designos::components/Testimonials",
+  "video": "designos::components/Video"
+}

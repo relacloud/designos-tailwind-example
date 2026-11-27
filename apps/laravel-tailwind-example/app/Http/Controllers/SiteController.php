@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Support\SiteRepository;
+use App\Support\SiteThemeCssVariables;
 use DesignOS\RendererBlade\BladePageRenderer;
-use DesignOS\RendererBlade\DesignThemeCssVariables;
 use DesignOS\RendererBlade\GeneratedComponentRegistry;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\HtmlString;
@@ -17,8 +17,7 @@ final class SiteController
         private readonly SiteRepository $sites,
         private readonly GeneratedComponentRegistry $componentRegistry,
         private readonly BladePageRenderer $renderer,
-    ) {
-    }
+    ) {}
 
     public function __invoke(?string $path = null): View
     {
@@ -26,10 +25,10 @@ final class SiteController
         $site = $this->sites->loadPages();
         $requestedPath = $path === null || trim($path, '/') === ''
             ? '/'
-            : '/' . trim($path, '/');
+            : '/'.trim($path, '/');
         $currentPage = null;
         foreach ($site['pages'] as $page) {
-            $pagePath = '/' . trim((string) $page['path'], '/');
+            $pagePath = '/'.trim((string) $page['path'], '/');
             if ($pagePath === '//' || trim((string) $page['path'], '/') === '') {
                 $pagePath = '/';
             }
@@ -43,7 +42,6 @@ final class SiteController
         $registry = $this->componentRegistry->load();
         $pageHtml = $this->renderer->render(
             $pageDocument,
-            $design,
             $registry['components'],
             [
                 'registry' => $registry['registry'],
@@ -59,8 +57,8 @@ final class SiteController
             'site' => $site,
             'design' => $design,
             'currentPage' => $currentPage,
-            'pageTitle' => $pageDocument['meta']['title'] ?? ($currentPage['name'] . ' — ' . $site['name']),
-            'themeCss' => DesignThemeCssVariables::fromDesign($design),
+            'pageTitle' => $pageDocument['meta']['title'] ?? ($currentPage['name'].' — '.$site['name']),
+            'themeCss' => SiteThemeCssVariables::fromDesign($design),
             'pageHtml' => new HtmlString($pageHtml),
         ]);
     }
