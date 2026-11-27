@@ -1,0 +1,43 @@
+name: Laravel consumer
+on:
+  push:
+    paths:
+      - '.github/workflows/laravel-consumer.yml'
+      - 'apps/laravel-tailwind-example/**'
+  pull_request:
+    paths:
+      - '.github/workflows/laravel-consumer.yml'
+      - 'apps/laravel-tailwind-example/**'
+permissions:
+  contents: read
+jobs:
+  laravel-consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, sqlite3, curl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.5
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Laravel dependencies
+        working-directory: apps/laravel-tailwind-example
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Prepare the Laravel test environment
+        working-directory: apps/laravel-tailwind-example
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+      - name: Run Laravel tests
+        working-directory: apps/laravel-tailwind-example
+        run: php artisan test
+      - name: Build the Laravel consumer assets
+        run: pnpm --filter laravel-tailwind-example build
