@@ -89,11 +89,11 @@ importers:
   apps/tailwind-designos:
     dependencies:
       '@designos/core':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.2.0
+        version: 0.2.0
       '@designos/editor':
-        specifier: ^0.1.0
-        version: 0.1.0(@types/react@19.3.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.2.0
+        version: 0.2.0(@types/react@19.3.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@designos/renderer-react':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -187,8 +187,8 @@ importers:
   packages/tailwind-kit:
     dependencies:
       '@designos/core':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.2.0
+        version: 0.2.0
       lucide-react:
         specifier: ^0.468.0
         version: 0.468.0(react@19.3.1)
@@ -414,8 +414,11 @@ packages:
   '@designos/core@0.1.0':
     resolution: {integrity: sha512-wXUJLqG5ZbaTKtUd1VZ4uyRU5HINoNnzUETxXwjJBTTEKD29Lo7CxlO2MirtBmYJA0D59sDo3H77Hra/xM/jrA==}
 
-  '@designos/editor@0.1.0':
-    resolution: {integrity: sha512-0BdKM6NEmpOW3BaWmFf2R5Xs89IhkTxfyP5i0dtSDueWOUViSJpSvv2DiuO4He5xqwntXK9IX1G8VlV4HchZWA==}
+  '@designos/core@0.2.0':
+    resolution: {integrity: sha512-SVcWQzX1G0gihBKB02clyYYufRIhEWWQHVPTl49HJ6psCUu3DcD8GwcdUJw6491FMXDaUYH/dhJIiGU4XHdBmg==}
+
+  '@designos/editor@0.2.0':
+    resolution: {integrity: sha512-skwQU/sKkzZgBS5UCtQAgUkDWAQXfrODiR6UHrATKFk5Js2cIqd9hEHtIboNuBnqyasbSL7OmJw7g4vAAKfEiQ==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -3008,9 +3011,14 @@ snapshots:
       nanoid: 5.1.16
       zod: 3.25.76
 
-  '@designos/editor@0.1.0(@types/react@19.3.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@designos/core@0.2.0':
     dependencies:
-      '@designos/core': 0.1.0
+      nanoid: 5.1.16
+      zod: 3.25.76
+
+  '@designos/editor@0.2.0(@types/react@19.3.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@designos/core': 0.2.0
       '@designos/renderer-react': 0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dnd-kit/core': 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)

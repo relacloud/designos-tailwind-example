@@ -1,27 +1,5 @@
 {
   "name": "Northstar Studio",
-  "theme": {
-    "bg0": "#09090b",
-    "bg1": "#0f0f12",
-    "bg2": "#18181b",
-    "bg3": "#1e1e23",
-    "bg4": "#27272a",
-    "bg5": "#303036",
-    "text0": "#fafafa",
-    "text1": "#a1a1aa",
-    "text2": "#71717a",
-    "text3": "#52525b",
-    "accent": "#22c55e",
-    "accentDim": "#16a34a",
-    "borderDefault": "#2a2a2f",
-    "borderSubtle": "#1f1f24",
-    "borderHover": "#3a3a3f",
-    "fontSans": "DM Sans",
-    "fontDisplay": "Space Grotesk",
-    "fontMono": "JetBrains Mono",
-    "radius": 8,
-    "radiusLg": 12
-  },
   "pages": [
     {
       "id": "northstar-home",

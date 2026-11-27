@@ -11,8 +11,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@designos/core": "^0.1.0",
-    "@designos/editor": "^0.1.0",
+    "@designos/core": "^0.2.0",
+    "@designos/editor": "^0.2.0",
     "@designos/renderer-react": "^0.1.0",
     "@designos/tailwind-kit": "workspace:*",
     "@tailwindcss/vite": "^4.1.17",
