@@ -15,5 +15,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.5
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
       - name: Validate the component kit contract
-        run: node scripts/validate-component-kit.mjs
+        run: pnpm kit:validate
