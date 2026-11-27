@@ -34,13 +34,13 @@ Open `http://127.0.0.1:8000/`, `/features`, or `/pricing`. The app uses its own 
 The Blade compiler belongs to the authoring workflow, not this Laravel app. When a component definition or manifest changes in the authoring project:
 
 1. Update the component source or manifest in the authoring app.
-2. Run the Blade compiler from the authoring app or its workspace:
+2. Run the Blade compiler from the Tailwind example workspace:
 
    ```sh
-   pnpm --filter tailwind-designos compile:blade
+   pnpm --filter @designos/tailwind-kit compile:blade
    ```
 
-3. Manually copy the compiler output from `apps/tailwind-designos/dist/designos/blade/` into this app's `resources/views/vendor/designos/` directory, preserving the complete directory structure. The copy must include the generated `.blade.php` files, `styles/designos.css`, `components.json`, and `registry.json`. The CSS is already static compiler output; Laravel does not run Tailwind source scanning or the DesignOS compiler.
+3. Manually copy the compiler output from `packages/tailwind-kit/dist/designos/blade/` into this app's `resources/views/vendor/designos/` directory, preserving the complete directory structure. Also copy `packages/tailwind-kit/src/tailwind-runtime.generated.css` to `resources/views/vendor/designos/styles/designos.css`. The copy must include the generated `.blade.php` files, `styles/designos.css`, `components.json`, and `registry.json`. The CSS is static generated output; Laravel does not run Tailwind source scanning or the DesignOS compiler.
 4. Run the Laravel tests and build independently:
 
    ```sh
