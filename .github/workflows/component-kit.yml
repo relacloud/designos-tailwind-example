@@ -12,12 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check out the version-two validator source
+      - name: Checkout the version-two validator source
         uses: actions/checkout@v4
         with:
           repository: relacloud/design-os
           ref: c35679e9bf69e7f87e27793403548859eaac5419
           path: .designos-validator
+          token: ${{ secrets.DESIGNOS_READ_TOKEN }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
