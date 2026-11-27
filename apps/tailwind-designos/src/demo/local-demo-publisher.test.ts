@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { createLocalDemoPublisher, readLocalDemoRevision } from "../../shared-tailwind/local-demo-publisher";
+import { createLocalDemoPublisher, readLocalDemoRevision } from "./local-demo-publisher";
 
 const page = {
   version: "1.1.0",
