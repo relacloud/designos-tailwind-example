@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Support\SiteRepository;
-use App\Support\SiteThemeCssVariables;
 use DesignOS\RendererBlade\BladePageRenderer;
+use DesignOS\RendererBlade\DesignThemeCssVariables;
 use DesignOS\RendererBlade\GeneratedComponentRegistry;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\HtmlString;
@@ -58,7 +58,7 @@ final class SiteController
             'design' => $design,
             'currentPage' => $currentPage,
             'pageTitle' => $pageDocument['meta']['title'] ?? ($currentPage['name'].' — '.$site['name']),
-            'themeCss' => SiteThemeCssVariables::fromDesign($design),
+            'themeCss' => DesignThemeCssVariables::fromDesign($design),
             'pageHtml' => new HtmlString($pageHtml),
         ]);
     }
