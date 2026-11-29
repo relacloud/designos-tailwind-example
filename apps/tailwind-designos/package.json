@@ -4,10 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "compile:react": "pnpm exec designos compile --target react --project-root ../../packages/tailwind-kit --config designos.project.json",
+    "compile:vue": "pnpm exec designos compile --target vue --project-root ../../packages/tailwind-kit --config designos.project.json",
+    "compile:blade": "pnpm exec designos compile --target blade --project-root ../../packages/tailwind-kit --config designos.project.json",
+    "dev": "pnpm run compile:react && vite",
+    "build": "pnpm run compile:react && tsc -b && vite build",
     "lint": "oxlint",
-    "test": "vitest run",
+    "test": "pnpm run compile:react && vitest run",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -23,6 +26,7 @@
     "tailwindcss": "^4.1.17"
   },
   "devDependencies": {
+    "@designos/compiler-cli": "^0.3.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.0",
