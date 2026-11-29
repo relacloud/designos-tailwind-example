@@ -2,14 +2,14 @@
 
 Examples and runtime applications for DesignOS built with Tailwind CSS.
 
-The reusable framework-neutral Tailwind component kit lives in [`packages/tailwind-kit`](packages/tailwind-kit). It owns the canonical `.lite.tsx` sources, component manifests, compiler project, global/component styles, and the editor integration subpath. The authoring app consumes `@designos/tailwind-kit/editor`; its page/design editing, persistence, and publisher callbacks remain app-owned.
+The reusable framework-neutral Tailwind component kit lives in [`packages/tailwind-kit`](packages/tailwind-kit). It owns canonical `.lite.tsx` sources, component manifests, and declared styles. The authoring app owns compilation and passes the compiler-generated React component map to the editor.
 
-Compile target artifacts from the kit package:
+Compile target artifacts from the authoring app:
 
 ```bash
-pnpm --filter @designos/tailwind-kit compile:react
-pnpm --filter @designos/tailwind-kit compile:vue
-pnpm --filter @designos/tailwind-kit compile:blade
+pnpm --filter tailwind-designos compile:react
+pnpm --filter tailwind-designos compile:vue
+pnpm --filter tailwind-designos compile:blade
 ```
 
 The compiler writes to `packages/tailwind-kit/dist/designos/<target>/`. Copy the selected target output manually into the corresponding consumer application's documented generated-artifact directory. React, Vue, and Laravel applications stay independently runnable, use their own renderer, and do not import kit source or invoke the compiler during their builds. Do not edit copied generated artifacts; refresh them from kit output when the kit changes.

@@ -1,15 +1,14 @@
 /** @vitest-environment jsdom */
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { tailwindComponents } from "@designos/tailwind-kit/editor";
+import { components as tailwindComponents } from "../../../packages/tailwind-kit/dist/designos/react/components";
 
 vi.mock("sonner", () => ({ toast: vi.fn() }));
 afterEach(cleanup);
 beforeEach(() => vi.clearAllMocks());
 
-describe("Tailwind editor React preview adapters", () => {
+describe("React compiler previews used by the Tailwind editor", () => {
   it("renders nested children inside the Container layout block", () => {
     const Container = tailwindComponents.container;
     render(<Container maxWidth="wide" padding={32}><button type="button">Nested action</button></Container>);
@@ -33,13 +32,13 @@ describe("Tailwind editor React preview adapters", () => {
     expect(screen.getByLabelText("Message")).toBeRequired();
   });
 
-  it("invokes editor preview subscription feedback and preserves social proof", () => {
+  it("shows subscription feedback and social proof from the canonical source", () => {
     const Newsletter = tailwindComponents.newsletter;
     render(<Newsletter buttonText="Join" socialProof="Trusted by 10,000 readers" />);
 
     expect(screen.getByText("Trusted by 10,000 readers")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Join" }));
-    expect(toast).toHaveBeenCalledWith("You're subscribed!");
+    fireEvent.submit(screen.getByRole("button", { name: "Join" }).closest("form")!);
+    expect(screen.getByRole("status")).toHaveTextContent("You're subscribed!");
   });
 
   it("keeps FAQ as a single-open accordion", () => {

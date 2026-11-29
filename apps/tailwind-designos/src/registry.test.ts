@@ -2,13 +2,15 @@ import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { buildDefaultProps, validateNodeProps } from "@designos/core";
-import { blockMetadata, createTailwindRegistry, FeaturesBlock, tailwindComponents } from "@designos/tailwind-kit/editor";
+import { components as tailwindComponents } from "../../../packages/tailwind-kit/dist/designos/react/components";
+import { blockMetadata, createTailwindRegistry } from "@designos/tailwind-kit/registry";
 
 describe("Tailwind DesignOS field schemas", () => {
   const registry = createTailwindRegistry();
 
-  it("keeps renderer registrations and variant options in sync with the block catalog", () => {
+  it("keeps compiler-generated renderers and variant options in sync with the block catalog", () => {
     const renderedTypes = Object.keys(tailwindComponents).filter((type) => type !== "Page").sort();
+    expect(renderedTypes).toEqual(registry.getAll().filter((manifest) => manifest.type !== "Page").map((manifest) => manifest.type).sort());
     expect(renderedTypes).toEqual(blockMetadata.map((meta) => meta.type).sort());
 
     for (const meta of blockMetadata) {
@@ -64,14 +66,14 @@ describe("Tailwind DesignOS field schemas", () => {
   it("renders every generated block with its manifest defaults", () => {
     for (const manifest of registry.getAll()) {
       if (manifest.type === "Page") continue;
-      const component = tailwindComponents[manifest.type];
+      const component = tailwindComponents[manifest.type as keyof typeof tailwindComponents];
       expect(component, `${manifest.type} should have a generated React component`).toBeDefined();
       const html = renderToStaticMarkup(createElement(component, buildDefaultProps(manifest)));
       expect(html, `${manifest.type} should render its editor wrapper`).toContain('data-tailwind-block-wrapper="true"');
     }
   });
 
-  it("round-trips edited nested feature data through validation and runtime rendering", () => {
+  it("round-trips edited nested feature data through validation and compiler rendering", () => {
     const manifest = registry.getOrThrow("features");
     const restored = JSON.parse(JSON.stringify(buildDefaultProps(manifest))) as Record<string, unknown>;
     const items = restored.items as Array<Record<string, unknown>>;
@@ -79,9 +81,9 @@ describe("Tailwind DesignOS field schemas", () => {
     items[0].description = "Nested edits survive JSON persistence";
 
     expect(validateNodeProps(manifest, restored, "node.features")).toEqual([]);
-    const block = { id: "features-1", type: "features" as const, variant: "grid", props: restored };
-    const grid = renderToStaticMarkup(createElement(FeaturesBlock, { block }));
-    const list = renderToStaticMarkup(createElement(FeaturesBlock, { block: { ...block, variant: "list" } }));
+    const Features = tailwindComponents.features;
+    const grid = renderToStaticMarkup(createElement(Features, { ...restored, variant: "grid" }));
+    const list = renderToStaticMarkup(createElement(Features, { ...restored, variant: "list" }));
     expect(grid).toContain("Restored feature");
     expect(grid).toContain("Nested edits survive JSON persistence");
     expect(grid).not.toBe(list);
