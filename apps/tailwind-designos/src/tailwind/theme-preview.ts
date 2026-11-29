@@ -1,5 +1,5 @@
 import { validateDesign, type DesignDocument } from "@designos/core";
-import type { ThemeConfig } from "@designos/tailwind-kit/editor";
+import type { ThemeConfig } from "@designos/tailwind-kit/registry";
 import { designDocumentToTheme } from "./design-document";
 import { tailwindDesignManifest } from "./theme-presets";
 
