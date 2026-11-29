@@ -13,27 +13,11 @@
     "README.md"
   ],
   "exports": {
-    "./editor": "./src/editor/index.tsx",
+    "./registry": "./src/registry.ts",
     "./manifest": "./designos.kit.json",
     "./design": "./designos.design.json"
   },
-  "scripts": {
-    "compile:react": "pnpm exec designos compile --target react --config designos.project.json",
-    "compile:vue": "pnpm exec designos compile --target vue --config designos.project.json",
-    "compile:blade": "pnpm exec designos compile --target blade --config designos.project.json",
-    "compile:all": "pnpm run compile:react && pnpm run compile:vue && pnpm run compile:blade"
-  },
   "dependencies": {
-    "@designos/core": "^0.2.0",
-    "lucide-react": "^0.468.0",
-    "react": "^19.3.1",
-    "sonner": "^2.0.8"
-  },
-  "devDependencies": {
-    "@designos/compiler-cli": "^0.3.0",
-    "@types/react": "^19.3.0"
-  },
-  "peerDependencies": {
-    "react": "^19.0.0"
+    "@designos/core": "^0.2.0"
   }
 }

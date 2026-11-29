@@ -1,6 +1,6 @@
 import type { KitDesignManifest } from "@designos/core";
 import tailwindDesignJson from "@designos/tailwind-kit/design";
-import type { ThemeConfig } from "@designos/tailwind-kit/editor";
+import type { ThemeConfig } from "@designos/tailwind-kit/registry";
 
 export const tailwindDesignManifest = tailwindDesignJson as KitDesignManifest;
 
