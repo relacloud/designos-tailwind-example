@@ -1,5 +1,5 @@
 import { DESIGN_SCHEMA_VERSION, type DesignDocument } from "@designos/core";
-import type { ThemeConfig } from "@designos/tailwind-kit/editor";
+import type { ThemeConfig } from "@designos/tailwind-kit/registry";
 import { resolveTheme, tailwindDesignManifest } from "./theme-presets";
 
 export const TAILWIND_KIT_ID = "@designos/tailwind-kit";
