@@ -1,6 +1,6 @@
 import { cloneNode, createPage, validatePage } from "@designos/core";
 import type { PageDocument } from "@designos/core";
-import type { ThemeConfig } from "@designos/tailwind-kit/editor";
+import type { ThemeConfig } from "@designos/tailwind-kit/registry";
 import { defaultTheme } from "./theme-presets";
 
 export const PROJECTS_STORAGE_KEY = "tailwind-designos:projects:v2";
