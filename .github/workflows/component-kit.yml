@@ -18,7 +18,6 @@ jobs:
           repository: relacloud/design-os
           ref: 12706e3aaaa3f2027c9972a1642008d308508f45
           path: .designos-validator
-          token: ${{ secrets.DESIGNOS_READ_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
