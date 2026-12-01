@@ -36,7 +36,7 @@ Project records live in this browser's `localStorage` under `tailwind-designos:p
 
 ## Compile artifacts for the runtime examples
 
-The separate `packages/tailwind-kit` workspace package owns the framework-neutral DesignOS component sources and manifests. This authoring app owns the compiler dependency and its commands. React previews are generated before this app's dev server, tests, and production build, then imported from the compiler output and passed to the editor. The React, Vue, and Laravel examples are independent consumer applications; they do not import this app's source tree or run the compiler during their own builds.
+The standalone [Tailwind Component Kit](https://github.com/relacloud/tailwind-component-kit) repository owns the framework-neutral DesignOS component sources and manifests. This workspace checks it out as the `packages/tailwind-kit` Git submodule. This authoring app owns the compiler dependency and its commands. React previews are generated before this app's dev server, tests, and production build, then imported from the compiler output and passed to the editor. The React, Vue, and Laravel examples are independent consumer applications; they do not import this app's source tree or run the compiler during their own builds.
 
 Compile target artifacts from the authoring app:
 
