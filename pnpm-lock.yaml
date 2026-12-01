@@ -98,8 +98,8 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@designos/tailwind-kit':
-        specifier: workspace:*
-        version: link:../../packages/tailwind-kit
+        specifier: ^0.1.1
+        version: 0.1.1
       '@tailwindcss/vite':
         specifier: ^4.1.17
         version: 4.3.5(vite@8.3.8(@types/node@24.19.3)(esbuild@0.28.2)(jiti@2.7.0))
@@ -186,12 +186,6 @@ importers:
       vue-tsc:
         specifier: ^3.0.0
         version: 3.3.14(typescript@5.9.3)
-
-  packages/tailwind-kit:
-    dependencies:
-      '@designos/core':
-        specifier: ^0.2.0
-        version: 0.2.0
 
 packages:
 
@@ -423,6 +417,9 @@ packages:
     resolution: {integrity: sha512-kXoo2u9aLztMIYDRtCv9PxA7pBNqZAFFUhBEOO+SbtEO3r5WkpMVWxuc7DTvnaGMX3RS4gSj1qkhvqYFd1bJJw==}
     peerDependencies:
       vue: ^3.5.0
+
+  '@designos/tailwind-kit@0.1.1':
+    resolution: {integrity: sha512-EEXNO2rkbS63/ln6ItDmoxmMVfm8QoMd+Hvm+YMdwxcv7NTkLgTJOL0R1ov/71AGVsm49MH0i5q3P79JOegACQ==}
 
   '@dnd-kit/accessibility@3.1.1':
     resolution: {integrity: sha512-2P+YgaXF+gRsIihwwY1gCsQSYnu9Zyj2py8kY5fFvUM1qm2WA2u639R6YNVfU4GWr+ZM5mqEsfHZZLoRONbemw==}
@@ -3034,6 +3031,10 @@ snapshots:
       '@designos/core': 0.1.0
       '@designos/renderer-core': 0.1.0
       vue: 3.5.46(typescript@5.9.3)
+
+  '@designos/tailwind-kit@0.1.1':
+    dependencies:
+      '@designos/core': 0.2.0
 
   '@dnd-kit/accessibility@3.1.1(react@19.3.1)':
     dependencies:

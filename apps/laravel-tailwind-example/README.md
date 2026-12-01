@@ -40,7 +40,7 @@ The Blade compiler belongs to the authoring workflow, not this Laravel app. When
    pnpm --filter tailwind-designos compile:blade
    ```
 
-3. Manually copy the compiler output from `packages/tailwind-kit/dist/designos/blade/` into this app's `resources/views/vendor/designos/` directory, preserving the complete directory structure. Also copy `packages/tailwind-kit/src/tailwind-runtime.generated.css` to `resources/views/vendor/designos/styles/designos.css`. The copy must include the generated `.blade.php` files, `styles/designos.css`, `components.json`, and `registry.json`. The CSS is static generated output; Laravel does not run Tailwind source scanning or the DesignOS compiler.
+3. Manually copy the compiler output from `apps/tailwind-designos/node_modules/@designos/tailwind-kit/dist/designos/blade/` into this app's `resources/views/vendor/designos/` directory, preserving the complete directory structure. Also copy `apps/tailwind-designos/node_modules/@designos/tailwind-kit/src/tailwind-runtime.generated.css` to `resources/views/vendor/designos/styles/designos.css`. The copy must include the generated `.blade.php` files, `styles/designos.css`, `components.json`, and `registry.json`. The CSS is static generated output; Laravel does not run Tailwind source scanning or the DesignOS compiler.
 4. Run the Laravel tests and build independently:
 
    ```sh

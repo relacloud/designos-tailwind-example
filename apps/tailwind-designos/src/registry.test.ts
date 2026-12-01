@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { buildDefaultProps, validateNodeProps } from "@designos/core";
-import { components as tailwindComponents } from "../../../packages/tailwind-kit/dist/designos/react/components";
+import { components as tailwindComponents } from "../node_modules/@designos/tailwind-kit/dist/designos/react/components";
 import { blockMetadata, createTailwindRegistry } from "@designos/tailwind-kit/registry";
 
 describe("Tailwind DesignOS field schemas", () => {
