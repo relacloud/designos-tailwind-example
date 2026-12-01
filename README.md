@@ -2,7 +2,9 @@
 
 Examples and runtime applications for DesignOS built with Tailwind CSS.
 
-The reusable framework-neutral Tailwind component kit lives in [`packages/tailwind-kit`](packages/tailwind-kit). It owns canonical `.lite.tsx` sources, component manifests, and declared styles. The authoring app owns compilation and passes the compiler-generated React component map to the editor.
+The reusable framework-neutral Tailwind component kit is maintained in [`relacloud/tailwind-component-kit`](https://github.com/relacloud/tailwind-component-kit) and checked out here as the `packages/tailwind-kit` Git submodule. It owns canonical `.lite.tsx` sources, component manifests, and declared styles. The authoring app owns compilation and passes the compiler-generated React component map to the editor.
+
+Clone this repository with `git clone --recurse-submodules https://github.com/relacloud/designos-tailwind-example.git`. Existing clones can initialize the kit with `git submodule update --init --recursive`.
 
 Compile target artifacts from the authoring app:
 
