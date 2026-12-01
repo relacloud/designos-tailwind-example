@@ -36,7 +36,7 @@ Project records live in this browser's `localStorage` under `tailwind-designos:p
 
 ## Compile artifacts for the runtime examples
 
-The standalone [Tailwind Component Kit](https://github.com/relacloud/tailwind-component-kit) repository owns the framework-neutral DesignOS component sources and manifests. This workspace checks it out as the `packages/tailwind-kit` Git submodule. This authoring app owns the compiler dependency and its commands. React previews are generated before this app's dev server, tests, and production build, then imported from the compiler output and passed to the editor. The React, Vue, and Laravel examples are independent consumer applications; they do not import this app's source tree or run the compiler during their own builds.
+The standalone [Tailwind Component Kit](https://github.com/relacloud/tailwind-component-kit) repository publishes the framework-neutral DesignOS component sources and manifests as [`@designos/tailwind-kit`](https://www.npmjs.com/package/@designos/tailwind-kit). This authoring app consumes that npm package and owns the compiler dependency and export commands. React previews are generated before this app's dev server, tests, and production build, then imported from the compiler output and passed to the editor. The React, Vue, and Laravel examples are independent consumer applications; they do not import this app's source tree or run the compiler during their own builds.
 
 Compile target artifacts from the authoring app:
 
@@ -46,7 +46,7 @@ pnpm --filter tailwind-designos compile:vue
 pnpm --filter tailwind-designos compile:blade
 ```
 
-The generated artifacts are written to `packages/tailwind-kit/dist/designos/<target>`. Copy the selected target output manually into the corresponding example application's documented generated-artifact directory. The copied files are the consumer application's input and must be refreshed whenever the shared `.lite.tsx` sources change.
+The compiler reads the installed npm package and writes generated artifacts to `apps/tailwind-designos/node_modules/@designos/tailwind-kit/dist/designos/<target>`. Copy the selected target output manually into the corresponding example application's documented generated-artifact directory. The copied files are the consumer application's input and must be refreshed whenever the shared `.lite.tsx` sources change.
 
 The compiler output is portable: it contains generated components, the static `styles/designos.css` artifact, and the component manifests or registry required by the matching published renderer. Do not edit generated files in the consumer applications. The stylesheet is copied with the target output; consumers do not run Tailwind source scanning or the DesignOS compiler.
 

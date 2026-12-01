@@ -15,7 +15,7 @@ if (!existsSync(cliPath)) {
 
 const result = spawnSync(
   process.execPath,
-  [cliPath, "kit", "validate", "--root", "packages/tailwind-kit"],
+  [cliPath, "kit", "validate", "--root", "apps/tailwind-designos/node_modules/@designos/tailwind-kit"],
   { stdio: "inherit" },
 );
 

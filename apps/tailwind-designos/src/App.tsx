@@ -4,7 +4,7 @@ import { validateDesign, validatePage } from "@designos/core";
 import type { PageDocument } from "@designos/core";
 import { Editor, useEditorStore } from "@designos/editor";
 import type { DesignPublisher, PagePublisher } from "@designos/editor";
-import { components as tailwindComponents } from "../../../packages/tailwind-kit/dist/designos/react/components";
+import { components as tailwindComponents } from "../node_modules/@designos/tailwind-kit/dist/designos/react/components";
 import { tailwindRegistry as registry } from "@designos/tailwind-kit/registry";
 import { defaultTheme, tailwindDesignManifest } from "./tailwind/theme-presets";
 import { designDocumentToTheme, TAILWIND_KIT_ID, themeToDesignDocument } from "./tailwind/design-document";
