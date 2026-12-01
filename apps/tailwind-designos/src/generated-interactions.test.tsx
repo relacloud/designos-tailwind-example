@@ -2,7 +2,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { components as tailwindComponents } from "../../../packages/tailwind-kit/dist/designos/react/components";
+import { components as tailwindComponents } from "../node_modules/@designos/tailwind-kit/dist/designos/react/components";
 
 vi.mock("sonner", () => ({ toast: vi.fn() }));
 afterEach(cleanup);
