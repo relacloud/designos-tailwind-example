@@ -1,0 +1,3 @@
+[submodule "packages/tailwind-kit"]
+	path = packages/tailwind-kit
+	url = https://github.com/relacloud/tailwind-component-kit.git
