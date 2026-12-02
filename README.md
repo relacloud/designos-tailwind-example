@@ -1,19 +1,62 @@
 # DesignOS Tailwind Examples
 
-Examples and runtime applications for DesignOS built with Tailwind CSS.
+A demo monorepo for exploring DesignOS with Tailwind CSS. It includes a visual editor and standalone React, Vue, and Laravel examples.
 
-The reusable framework-neutral Tailwind component kit is maintained in [`relacloud/tailwind-component-kit`](https://github.com/relacloud/tailwind-component-kit) and consumed here as the published [`@designos/tailwind-kit`](https://www.npmjs.com/package/@designos/tailwind-kit) package. It owns canonical `.lite.tsx` sources, component manifests, and declared styles. The authoring app owns compilation and passes the compiler-generated React component map to the editor.
+[Open the live editor](https://relacloud.github.io/designos-tailwind-example/) · [Tailwind Component Kit](https://github.com/relacloud/tailwind-component-kit)
 
-Clone this repository with `git clone https://github.com/relacloud/designos-tailwind-example.git`, then run `pnpm install` to install the kit and workspace dependencies.
+![DesignOS Tailwind editor with the Tailwind starter page open](docs/images/tailwind-designos-editor.webp)
 
-Compile target artifacts from the authoring app:
+## Run an app
+
+Each app runs independently; you do not need to start the other apps. The JavaScript apps require Node.js 22 and pnpm 9.15.5. From the repository root, install the workspace dependencies once:
 
 ```bash
-pnpm --filter tailwind-designos compile:react
-pnpm --filter tailwind-designos compile:vue
-pnpm --filter tailwind-designos compile:blade
+pnpm install
 ```
 
-The compiler reads the installed npm package and writes to `apps/tailwind-designos/node_modules/@designos/tailwind-kit/dist/designos/<target>/`. Copy the selected target output manually into the corresponding consumer application's documented generated-artifact directory. React, Vue, and Laravel applications stay independently runnable, use their own renderer, and do not import kit source or invoke the compiler during their builds. Do not edit copied generated artifacts; refresh them from kit output when the kit changes.
+Then start the app you want to try, from the repository root. The dev server prints the local URL.
 
-Run `pnpm kit:validate` locally with `DESIGNOS_CLI_PATH` pointing to a built DesignOS version-two CLI. The CI workflow checks out and builds the validator automatically, then validates the npm-installed kit. This repository does not publish the Tailwind kit.
+### Tailwind DesignOS editor
+
+React and Vite visual editor for the Tailwind starter site:
+
+```bash
+pnpm --filter tailwind-designos dev
+```
+
+### React example
+
+Standalone React renderer example:
+
+```bash
+pnpm --filter react-tailwind-example dev
+```
+
+### Vue example
+
+Standalone Vue renderer example:
+
+```bash
+pnpm --filter vue-tailwind-example dev
+```
+
+### Laravel and Blade example
+
+This app also requires PHP 8.3 or newer and Composer. After running `pnpm install` from the repository root, initialize Laravel and build its stylesheet:
+
+```bash
+cd apps/laravel-tailwind-example
+composer install
+cp .env.example .env
+php artisan key:generate
+cd ../..
+pnpm --filter laravel-tailwind-example build
+cd apps/laravel-tailwind-example
+php artisan serve
+```
+
+Open `http://127.0.0.1:8000/`; the Laravel example also serves `/features` and `/pricing`.
+
+## Shared components
+
+The examples use Tailwind components from the separately maintained [Tailwind Component Kit](https://github.com/relacloud/tailwind-component-kit). See each app's README for build, test, and artifact-refresh instructions: [editor](apps/tailwind-designos/README.md), [React](apps/react-tailwind-example/README.md), [Vue](apps/vue-tailwind-example/README.md), and [Laravel](apps/laravel-tailwind-example/README.md).
