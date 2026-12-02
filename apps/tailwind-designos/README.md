@@ -13,6 +13,12 @@ pnpm --filter tailwind-designos dev
 
 Then open the Vite URL shown in the terminal.
 
+## GitHub Pages
+
+The `tailwind-designos-pages.yml` workflow builds this app from `main` and deploys it to GitHub Pages at `https://relacloud.github.io/designos-tailwind-example/`. The Pages build uses the repository subpath; local development and the regular production build continue to use `/`.
+
+GitHub Pages serves this app as a static site. Projects and editor drafts stay in the current browser's `localStorage`, and do not sync to a server. The Page Assistant requires a separately hosted backend configured with `VITE_PAGE_AGENT_API_URL`; the default `/api/page-agent` endpoint is not provided by Pages. The demo publish adapters also do not persist or deploy projects.
+
 ## Maintain the app
 
 - Add, duplicate, delete, reorder, and select blocks using the DesignOS editor.

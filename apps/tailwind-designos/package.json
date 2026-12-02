@@ -9,6 +9,7 @@
     "compile:blade": "pnpm exec designos compile --target blade --project-root node_modules/@designos/tailwind-kit --config designos.project.json",
     "dev": "pnpm run compile:react && vite",
     "build": "pnpm run compile:react && tsc -b && vite build",
+    "build:pages": "pnpm run compile:react && tsc -b && vite build --mode pages",
     "lint": "oxlint",
     "test": "pnpm run compile:react && vitest run",
     "preview": "vite preview"
