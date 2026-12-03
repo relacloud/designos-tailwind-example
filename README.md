@@ -1,6 +1,6 @@
 # DesignOS Tailwind Examples
 
-A demo monorepo for exploring DesignOS with Tailwind CSS. It includes a visual editor and standalone React, Vue, and Laravel examples.
+A collection of DesignOS apps built on Tailwind Component Kit. It includes a visual editor and standalone React, Vue, and Laravel examples.
 
 [Open the live editor](https://relacloud.github.io/designos-tailwind-example/) · [Tailwind Component Kit](https://github.com/relacloud/tailwind-component-kit)
 
@@ -56,6 +56,26 @@ php artisan serve
 ```
 
 Open `http://127.0.0.1:8000/`; the Laravel example also serves `/features` and `/pricing`.
+
+## Compilation
+
+To update the apps' generated components, compile a target from the repository root:
+
+```bash
+pnpm --filter tailwind-designos compile:react
+pnpm --filter tailwind-designos compile:vue
+pnpm --filter tailwind-designos compile:blade
+```
+
+With the currently installed compiler CLI, generated files are in:
+
+`apps/tailwind-designos/node_modules/@designos/tailwind-kit/dist/designos/<target>/`
+
+Copy the contents into the matching app directory:
+
+- React → `apps/react-tailwind-example/src/generated/tailwind/react/`
+- Vue → `apps/vue-tailwind-example/src/generated/tailwind/vue/`
+- Blade → `apps/laravel-tailwind-example/resources/views/vendor/designos/`
 
 ## Shared components
 
